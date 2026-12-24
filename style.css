@@ -18,16 +18,15 @@ button{font:inherit;cursor:pointer}
 
 /* top bar */
 .top{position:sticky;top:0;z-index:10;background:var(--black);color:var(--beige)}
-.top .wide{display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:64px}
+.top .wide{display:flex;justify-content:flex-end;align-items:center;min-height:64px}
 .top a{text-decoration:none;padding:8px 0}
 .top a:hover{color:var(--brown)}
-.top .me{font:600 19px/1 var(--head);letter-spacing:-.01em}
 .top nav{display:flex;gap:clamp(16px,3vw,34px)}
 
 /* first screen */
 .hero{overflow:clip}
 .hero .wide{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center;padding-block:clamp(44px,7vw,96px) clamp(64px,9vw,128px)}
-h1{font-size:clamp(58px,9.4vw,132px);line-height:.88;letter-spacing:-.045em;font-weight:700}
+h1{white-space:nowrap;font-size:clamp(58px,9.4vw,124px);line-height:.88;letter-spacing:-.045em;font-weight:700}
 .hero p{max-width:33em;font-size:clamp(18px,1.6vw,21px);line-height:1.5;margin-top:28px;color:var(--soft-dark)}
 .hero p strong{color:var(--beige);font-weight:600}
 .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
@@ -105,7 +104,7 @@ dialog .bar button:hover{background:var(--beige);border-color:var(--beige);color
   body{font-size:16.5px}
   .cards{grid-template-columns:minmax(0,1fr)}
   .rows>div,.skills dl div{grid-template-columns:minmax(0,1fr)}
-  .top nav{gap:16px}.top .me{font-size:17px}
+  .top nav{gap:16px}
 }
 
 /* Movement, only for visitors who have not asked for less of it. */
