@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>UCSI GPT Portal (student project demo)</title>
+    <link rel="stylesheet" href="tailwind.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+<link rel="icon" href="../../assets/icon.svg">
+<link rel="stylesheet" href="../demo-bar.css">
+<link rel="stylesheet" href="demo.css">
+</head>
+<body class="bg-slate-100 h-screen flex flex-col font-sans">
+<div class="demo-bar"><a href="../../index.html#ucsi-gpt">Back to portfolio</a><p>Student project demo with made-up users, view only. This is not an official UCSI University site.</p><div class="demo-switch" role="group" aria-label="View as"><a href="student-profile.html">Student</a><a href="staff-profile.html">Staff</a><a href="admin-profile.html" aria-current=page>Admin</a></div></div>
+    <div class="portal flex flex-1 min-h-0 overflow-hidden">
+        <div class="w-64 bg-[#C92626] text-white flex flex-col shadow-xl">
+            <div class="p-6 text-center border-b border-[#A82020]">
+                <div class="bg-white rounded-lg p-3 mb-4 inline-block shadow-sm">
+                    <i class="fas fa-graduation-cap text-5xl text-[#C92626] px-3 py-2" aria-hidden="true"></i>
+                </div>
+                <h2 class="text-xl font-bold">UCSI Portal</h2>
+                <p class="text-red-200 text-sm mt-1">Role: Admin</p>
+            </div>
+            <nav class="flex-1 p-4 space-y-2">
+                <a href="admin-profile.html" class="block px-4 py-3 rounded-lg transition text-red-100 hover:bg-[#A82020]">
+                    <i class="fas fa-user w-6"></i> My Profile
+                </a>
+                <a href="admin-ucsigpt.html" class="block px-4 py-3 rounded-lg transition text-red-100 hover:bg-[#A82020]">
+                    <i class="fas fa-robot w-6"></i> UCSIGPT
+                </a>
+                <a href="admin-analytics.html" class="block px-4 py-3 rounded-lg transition text-red-100 hover:bg-[#A82020]">
+                    <i class="fas fa-chart-line w-6"></i> Student Analytics
+                </a>
+                <a href="admin-manage.html" class="block px-4 py-3 rounded-lg transition bg-[#A82020] text-white">
+                    <i class="fas fa-users w-6"></i> Manage Users
+                </a>
+            </nav>
+            
+        </div>
+        <div class="flex-1 overflow-auto p-8">
+            <div class="max-w-5xl mx-auto">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6">User Management</h2>
+                <div class="bg-white rounded-xl shadow-sm border p-6 mb-8">
+                    <h3 class="text-xl font-bold text-gray-700 mb-4"><i class="fas fa-user-plus mr-2"></i>Register New User</h3>
+                    <form id="createUserForm" method="POST" action="#" onsubmit="return showCreateConfirm(event)" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="flex items-stretch gap-2">
+                            <button type="button" onclick="stepId(-1)" title="Decrease ID" class="px-3 border rounded-lg bg-gray-100 hover:bg-gray-200 text-gray-600"><i class="fas fa-minus"></i></button>
+                            <input disabled type="text" id="cu_school_id" name="school_id" maxlength="10" oninput="enforceIdFormat()" onblur="restoreIdIfIncomplete()" placeholder="ID (Student: 10 digits, Staff: S+9, Admin: A+9)" required class="flex-1 min-w-0 px-3 py-2 border rounded-lg outline-none focus:ring-2 focus:ring-[#C92626] text-center">
+                            <button type="button" onclick="stepId(1)" title="Increase ID" class="px-3 border rounded-lg bg-gray-100 hover:bg-gray-200 text-gray-600"><i class="fas fa-plus"></i></button>
+                        </div>
+                        <input disabled type="text" id="cu_full_name" name="full_name" placeholder="Full Name" required class="px-4 py-2 border rounded-lg outline-none focus:ring-2 focus:ring-[#C92626]">
+                        <div class="relative">
+                            <input disabled type="password" id="cu_password" name="password" placeholder="Password" required class="w-full px-4 py-2 pr-10 border rounded-lg outline-none focus:ring-2 focus:ring-[#C92626]">
+                            <button type="button" onclick="togglePassword()" title="Show / hide password" class="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-500 hover:text-gray-700">
+                                <i id="cu_password_eye" class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <select disabled id="cu_role" name="role" onchange="updateIdFromRole()" class="px-4 py-2 border rounded-lg outline-none focus:ring-2 focus:ring-[#C92626]">
+                            <option value="Student">Student</option>
+                            <option value="Staff">Staff</option>
+                        </select>
+                        <button type="submit" class="md:col-span-2 bg-[#C92626] hover:bg-[#A82020] text-white font-bold py-2 rounded-lg transition">Create User</button>
+                    </form>
+                </div>
+                <div class="bg-white rounded-xl shadow-sm border overflow-hidden">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-gray-50 border-b">
+                                <th class="p-4 font-semibold text-gray-600">Name / ID</th>
+                                <th class="p-4 font-semibold text-gray-600">Role</th>
+                                <th class="p-4 font-semibold text-gray-600">Management Status</th>
+                                <th class="p-4 font-semibold text-gray-600 text-center">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b hover:bg-gray-50">
+                                <td class="p-4">
+                                    <div class="font-bold text-gray-800">Sample Super Admin</div>
+                                    <div class="text-sm text-gray-500">UCSISADMIN</div>
+                                </td>
+                                <td class="p-4">
+                                    <span class="px-3 py-1 rounded-full text-xs font-semibold 
+                                        bg-amber-100 text-amber-700
+                                        ">
+                                        SuperAdmin
+                                    </span>
+                                </td>
+                                <td class="p-4">
+                                        <span class="text-xs text-purple-700 font-semibold bg-purple-50 px-2 py-1 rounded border border-purple-200">
+                                            <i class="fas fa-shield-alt mr-1"></i> Can Manage Users
+                                        </span>
+                                </td>
+                                <td class="p-4 text-center">
+                                    <span class="text-gray-400 italic text-sm">Protected</span>
+                                </td>
+                            </tr>
+                            <tr class="border-b hover:bg-gray-50">
+                                <td class="p-4">
+                                    <div class="font-bold text-gray-800">Farah Aziz</div>
+                                    <div class="text-sm text-gray-500">A000000001</div>
+                                </td>
+                                <td class="p-4">
+                                    <span class="px-3 py-1 rounded-full text-xs font-semibold 
+                                        bg-purple-100 text-purple-700
+                                        ">
+                                        Admin
+                                    </span>
+                                </td>
+                                <td class="p-4">
+                                        <span class="text-xs text-purple-700 font-semibold bg-purple-50 px-2 py-1 rounded border border-purple-200">
+                                            <i class="fas fa-shield-alt mr-1"></i> Can Manage Users
+                                        </span>
+                                </td>
+                                <td class="p-4 text-center">
+                                    <span class="text-gray-400 italic text-sm">You</span>
+                                </td>
+                            </tr>
+                            <tr class="border-b hover:bg-gray-50">
+                                <td class="p-4">
+                                    <div class="font-bold text-gray-800">Daniel Lim</div>
+                                    <div class="text-sm text-gray-500">S000000001</div>
+                                </td>
+                                <td class="p-4">
+                                    <span class="px-3 py-1 rounded-full text-xs font-semibold 
+                                        bg-green-100 text-green-700
+                                        ">
+                                        Staff
+                                    </span>
+                                </td>
+                                <td class="p-4">
+                                        <span class="text-xs text-gray-500 font-medium bg-gray-100 px-2 py-1 rounded border border-gray-200">
+                                            <i class="fas fa-eye mr-1"></i> View Only
+                                        </span>
+                                </td>
+                                <td class="p-4 text-center">
+                                    <button type="button"
+                                        data-id="3"
+                                        data-name="Daniel Lim"
+                                        data-schoolid="S000000001"
+                                        data-role="Staff"
+                                        onclick="showDeleteConfirm(this)"
+                                        class="text-red-600 hover:text-red-800 font-medium">
+                                        <i class="fas fa-trash"></i> Delete
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr class="border-b hover:bg-gray-50">
+                                <td class="p-4">
+                                    <div class="font-bold text-gray-800">Grace Wong</div>
+                                    <div class="text-sm text-gray-500">S000000002</div>
+                                </td>
+                                <td class="p-4">
+                                    <span class="px-3 py-1 rounded-full text-xs font-semibold 
+                                        bg-green-100 text-green-700
+                                        ">
+                                        Staff
+                                    </span>
+                                </td>
+                                <td class="p-4">
+                                        <span class="text-xs text-gray-500 font-medium bg-gray-100 px-2 py-1 rounded border border-gray-200">
+                                            <i class="fas fa-eye mr-1"></i> View Only
+                                        </span>
+                                </td>
+                                <td class="p-4 text-center">
+                                    <button type="button"
+                                        data-id="4"
+                                        data-name="Grace Wong"
+                                        data-schoolid="S000000002"
+                                        data-role="Staff"
+                                        onclick="showDeleteConfirm(this)"
+                                        class="text-red-600 hover:text-red-800 font-medium">
+                                        <i class="fas fa-trash"></i> Delete
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr class="border-b hover:bg-gray-50">
+                                <td class="p-4">
+                                    <div class="font-bold text-gray-800">Aisyah Rahman</div>
+                                    <div class="text-sm text-gray-500">1000000001</div>
+                                </td>
+                                <td class="p-4">
+                                    <span class="px-3 py-1 rounded-full text-xs font-semibold 
+                                        bg-red-100 text-[#C92626]">
+                                        Student
+                                    </span>
+                                </td>
+                                <td class="p-4">
+                                        <span class="text-xs text-gray-500 font-medium bg-gray-100 px-2 py-1 rounded border border-gray-200">
+                                            <i class="fas fa-eye mr-1"></i> View Only
+                                        </span>
+                                </td>
+                                <td class="p-4 text-center">
+                                    <button type="button"
+                                        data-id="5"
+                                        data-name="Aisyah Rahman"
+                                        data-schoolid="1000000001"
+                                        data-role="Student"
+                                        onclick="showDeleteConfirm(this)"
+                                        class="text-red-600 hover:text-red-800 font-medium">
+                                        <i class="fas fa-trash"></i> Delete
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr class="border-b hover:bg-gray-50">
+                                <td class="p-4">
+                                    <div class="font-bold text-gray-800">Marcus Tan</div>
+                                    <div class="text-sm text-gray-500">1000000002</div>
+                                </td>
+                                <td class="p-4">
+                                    <span class="px-3 py-1 rounded-full text-xs font-semibold 
+                                        bg-red-100 text-[#C92626]">
+                                        Student
+                                    </span>
+                                </td>
+                                <td class="p-4">
+                                        <span class="text-xs text-gray-500 font-medium bg-gray-100 px-2 py-1 rounded border border-gray-200">
+                                            <i class="fas fa-eye mr-1"></i> View Only
+                                        </span>
+                                </td>
+                                <td class="p-4 text-center">
+                                    <button type="button"
+                                        data-id="6"
+                                        data-name="Marcus Tan"
+                                        data-schoolid="1000000002"
+                                        data-role="Student"
+                                        onclick="showDeleteConfirm(this)"
+                                        class="text-red-600 hover:text-red-800 font-medium">
+                                        <i class="fas fa-trash"></i> Delete
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr class="border-b hover:bg-gray-50">
+                                <td class="p-4">
+                                    <div class="font-bold text-gray-800">Nisha Kumar</div>
+                                    <div class="text-sm text-gray-500">1000000003</div>
+                                </td>
+                                <td class="p-4">
+                                    <span class="px-3 py-1 rounded-full text-xs font-semibold 
+                                        bg-red-100 text-[#C92626]">
+                                        Student
+                                    </span>
+                                </td>
+                                <td class="p-4">
+                                        <span class="text-xs text-gray-500 font-medium bg-gray-100 px-2 py-1 rounded border border-gray-200">
+                                            <i class="fas fa-eye mr-1"></i> View Only
+                                        </span>
+                                </td>
+                                <td class="p-4 text-center">
+                                    <button type="button"
+                                        data-id="7"
+                                        data-name="Nisha Kumar"
+                                        data-schoolid="1000000003"
+                                        data-role="Student"
+                                        onclick="showDeleteConfirm(this)"
+                                        class="text-red-600 hover:text-red-800 font-medium">
+                                        <i class="fas fa-trash"></i> Delete
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div id="createConfirmModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+                    <div class="bg-white rounded-xl shadow-xl p-6 max-w-md w-full">
+                        <h3 class="text-lg font-bold text-gray-800 mb-2"><i class="fas fa-user-plus text-[#C92626] mr-2"></i>Confirm New User</h3>
+                        <p class="text-gray-500 text-sm mb-4">Please review the details before creating this user:</p>
+                        <div class="bg-gray-50 rounded-lg p-4 mb-6 space-y-2 text-sm">
+                            <div><strong class="text-gray-600">Name:</strong> <span id="cc_name" class="text-gray-800"></span></div>
+                            <div><strong class="text-gray-600">ID:</strong> <span id="cc_id" class="text-gray-800"></span></div>
+                            <div><strong class="text-gray-600">Role:</strong> <span id="cc_role" class="text-gray-800"></span></div>
+                            <div><strong class="text-gray-600">Password:</strong> <span id="cc_password" class="text-gray-800"></span></div>
+                        </div>
+                        <div class="flex justify-end gap-3">
+                            <button type="button" onclick="closeCreateConfirm()" class="px-4 py-2 rounded-lg border border-gray-300 text-gray-700 hover:bg-gray-100 font-medium">No, Cancel</button>
+                            <button type="button" onclick="document.getElementById('createUserForm').submit()" class="px-4 py-2 rounded-lg bg-[#C92626] hover:bg-[#A82020] text-white font-medium">Yes, Create</button>
+                        </div>
+                    </div>
+                </div>
+                <div id="deleteConfirmModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+                    <div class="bg-white rounded-xl shadow-xl p-6 max-w-md w-full">
+                        <h3 class="text-lg font-bold text-gray-800 mb-2"><i class="fas fa-trash text-red-600 mr-2"></i>Confirm Deletion</h3>
+                        <p class="text-gray-500 text-sm mb-4">This will permanently delete the following user. This cannot be undone.</p>
+                        <div class="bg-gray-50 rounded-lg p-4 mb-6 space-y-2 text-sm">
+                            <div><strong class="text-gray-600">Name:</strong> <span id="dc_name" class="text-gray-800"></span></div>
+                            <div><strong class="text-gray-600">ID:</strong> <span id="dc_id" class="text-gray-800"></span></div>
+                            <div><strong class="text-gray-600">Role:</strong> <span id="dc_role" class="text-gray-800"></span></div>
+                        </div>
+                        <div class="flex justify-end gap-3">
+                            <button type="button" onclick="closeDeleteConfirm()" class="px-4 py-2 rounded-lg border border-gray-300 text-gray-700 hover:bg-gray-100 font-medium">No, Cancel</button>
+                            <a id="dc_confirm_link" href="#" class="px-4 py-2 rounded-lg bg-red-600 hover:bg-red-700 text-white font-medium">Yes, Delete</a>
+                        </div>
+                    </div>
+                </div>
+                <script>
+                    // Filled in by Flask (Python). All page logic lives in
+                    // static/js/main.js, which reads them from window.NEXT_IDS.
+                    window.NEXT_IDS = {
+                        'Student': '1000000004',
+                        'Staff':   'S000000003',
+                        'Admin':   'A000000002'
+                    };
+                </script>
+                <script src="main.js"></script>
+            </div>
+        </div>
+    </div>
+<script src="demo.js"></script>
+</body>
+</html>

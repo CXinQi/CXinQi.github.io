@@ -1,0 +1,14 @@
+/* ============================================================
+   UCSI Portal - custom styles
+   Most styling is done with Tailwind utility classes in the HTML
+   (loaded via CDN). Put any custom CSS you want to grow here.
+   ============================================================ */
+
+:root {
+    --ucsi-red: #C92626;
+    --ucsi-red-dark: #A82020;
+}
+
+body {
+    -webkit-font-smoothing: antialiased;
+}

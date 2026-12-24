@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exotic pet care guide</title>
+<meta name="description" content="Care guides and live feeding schedules for chameleons, iguanas, savannah monitors, rabbits, and ball pythons, with links to trusted sources.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --deep:#12402c;--mid:#1c5a3e;--lamp:#ffb733;--lampink:#2c1a00;
+  --bg:light-dark(#fff,#0d1712);--ink:light-dark(#13221a,#e9f2ec);--soft:light-dark(#4c5f54,#a5b8ad);
+  --zone:light-dark(#edf4ee,#16251d);--line:light-dark(#cbdacf,#2c4036);--link:light-dark(#0f6a41,#7fd6a8);
+  --warn:light-dark(#a32a12,#ff9c82)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:49px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3,h4,p,ul,ol,dl,dd{margin:0;padding:0}
+h1,h2,h3,h4{line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px);letter-spacing:-.02em}
+h2{font-size:clamp(32px,4.4vw,46px);letter-spacing:-.02em}
+h3{font-size:22px;margin-bottom:14px}
+h4{font-size:16px;margin-bottom:6px}
+a{color:var(--link);text-underline-offset:3px}
+svg{display:block}
+:focus-visible{outline:3px solid var(--lamp);outline-offset:2px}
+.band{padding-inline:max(5vw,18px)}
+.in{max-width:1200px;margin:auto}
+.soft{color:var(--soft)}
+
+/* first screen */
+.hero{background:var(--deep);color:#fff;padding-block:clamp(28px,4vw,48px)}
+.headline{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px 40px;margin-bottom:clamp(20px,3vw,34px)}
+.headline p{max-width:36em;margin-top:12px;font-size:18px;line-height:1.45}
+.clock{font-size:clamp(28px,3.4vw,40px);font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+.clock small{display:block;font-size:15px;font-weight:400}
+.tanks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.tank{color:#fff;text-decoration:none;background:#0b2a1d;border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
+.tank:hover .scene{filter:brightness(1.08)}
+.tank div:last-child{padding:12px 14px 14px;line-height:1.35}
+.tank b{display:block;font-size:18px}
+.tank span{display:block;font-size:15px}
+.tank .when{color:var(--lamp);font-weight:500}
+.scene{position:relative;background:linear-gradient(#f9dc9a,#a9cf98);aspect-ratio:300/220}
+.scene.night{background:linear-gradient(#1c2f4a,#27503f)}
+.scene.night svg.pet{filter:brightness(.72)}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.scene .off{display:none}.scene.night .on{display:none}.scene.night .off{display:block}
+
+/* animal menu */
+.menu{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.menu .in{display:flex;gap:4px 24px;overflow-x:auto}
+.menu a{flex:none;padding:13px 0;font-weight:500;text-decoration:none}
+.menu a:hover{text-decoration:underline}
+.note{padding-block:clamp(24px,3vw,36px)}
+.note .in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 48px}
+
+/* animal sections */
+.top{background:var(--mid);color:#fff}
+.top .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:32px;align-items:center}
+.top p{font-size:18px;max-width:34em;margin-top:12px}
+.top i{display:block;font-size:16px;margin-top:4px}
+.top .scene{border-radius:0}
+.body{padding-block:clamp(28px,4vw,52px) clamp(40px,6vw,76px)}
+.live{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px 44px}
+.next{background:var(--lamp);color:var(--lampink);border-radius:8px;padding:18px 20px;margin-bottom:18px}
+.next b{display:block;font-size:clamp(22px,2.6vw,28px);line-height:1.2;margin-bottom:4px}
+.set{display:flex;flex-wrap:wrap;gap:14px 20px;margin-bottom:20px;align-items:end}
+.set label{display:grid;gap:4px;font-size:15px;font-weight:500}
+.set input,.set select{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border:1px solid var(--soft);border-radius:6px;background:var(--bg);color:var(--ink);max-width:100%}
+.set input[type=number]{width:100px}
+.hint{background:var(--zone);border-radius:6px;padding:10px 14px;margin-bottom:20px}
+.day{list-style:none}
+.day li{display:grid;grid-template-columns:84px minmax(0,1fr) 44px;gap:0 12px;padding:11px 0;border-top:1px solid var(--line);align-items:start}
+.day time{font-weight:500;font-variant-numeric:tabular-nums}
+.day .past time,.day .past p{color:var(--soft)}
+.day .now{background:var(--zone);box-shadow:0 0 0 8px var(--zone);border-radius:2px}
+.day .food b::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--lamp);box-shadow:0 0 0 1px #9a6200;margin-right:8px}
+.day input{width:24px;height:24px;margin:8px 10px;accent-color:#1c7a50}
+.day li.done b{text-decoration:line-through}
+.week{list-style:none;display:grid;gap:0}
+.week li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.week .today{font-weight:700}
+.week .rest{color:var(--soft)}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 44px;margin-top:clamp(32px,4vw,52px)}
+.mix{display:flex;height:54px;border-radius:6px;overflow:hidden;margin-bottom:14px;color:#fff;font-weight:700;font-size:15px}
+.mix span{display:flex;align-items:center;padding:0 10px;overflow:hidden;white-space:nowrap}
+.key{list-style:none;display:grid;gap:4px;margin-bottom:16px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:8px}
+.facts p+h4{margin-top:16px}
+.home{display:grid;gap:0}
+.home div{display:grid;grid-template-columns:130px minmax(0,1fr);gap:12px;padding:9px 0;border-top:1px solid var(--line)}
+.home dt{font-weight:500}
+.vet{border:2px solid var(--warn);border-radius:8px;padding:18px 20px}
+.vet h3{color:var(--warn)}
+.vet ul,.src{padding-left:1.15em;display:grid;gap:5px}
+.src{gap:9px}
+
+footer{background:var(--deep);color:#fff;padding-block:clamp(32px,4vw,56px)}
+footer .in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 48px}
+footer a{color:#fff}
+
+@media(max-width:1000px){.tanks{grid-template-columns:repeat(6,minmax(0,1fr))}.tank{grid-column:span 2}.tank:nth-child(n+4){grid-column:span 3}.tank:nth-child(n+4) .scene{aspect-ratio:300/170}}
+@media(max-width:820px){.live,.facts,.note .in,footer .in,.top .in{grid-template-columns:minmax(0,1fr)}.top .in{gap:0}.top .words{padding-top:28px}.top .scene{margin-top:20px;aspect-ratio:300/190}}
+@media(max-width:600px){.tanks{grid-template-columns:repeat(2,minmax(0,1fr))}.tank,.tank:nth-child(n+4){grid-column:span 1}.tank:nth-child(5){grid-column:span 2}.tank:nth-child(4) .scene{aspect-ratio:300/220}.tank div:last-child{padding:10px 12px 12px}.day li{grid-template-columns:70px minmax(0,1fr) 44px;gap:0 8px}.home div{grid-template-columns:106px minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<link rel="icon" href="../../assets/icon.svg">
+<link rel="stylesheet" href="../demo-bar.css">
+</head>
+<body>
+<div class="demo-bar"><a href="../../index.html#exotic-pet-care">Back to portfolio</a><p>This is the full site. Your settings are saved in this browser only.</p></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="chameleon" viewBox="0 0 300 220">
+    <path d="M0 170C70 158 150 168 300 150V166C160 184 70 172 0 186Z" fill="#7a4d2b"/><path d="M0 170C70 158 150 168 300 150V155C160 173 70 163 0 175Z" fill="#a06c40"/>
+    <path d="M104 126C70 126 44 142 46 172C48 198 82 200 86 178C88 162 66 158 63 172" fill="none" stroke="#3f9a45" stroke-width="12" stroke-linecap="round"/>
+    <path d="M132 136L120 150L128 164M186 130L200 142L194 158" fill="none" stroke="#2f7d38" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+    <clipPath id="c1"><path d="M92 128C96 84 140 62 182 74C196 60 200 38 212 20C222 44 238 66 264 86C258 100 238 108 216 108C206 132 176 148 140 146C118 146 100 140 92 128Z"/></clipPath>
+    <g clip-path="url(#c1)"><rect width="300" height="220" fill="#58b84f"/><path d="M80 118C130 160 200 140 226 104L240 160H80Z" fill="#3f9a45"/>
+      <g fill="#d9dd5a"><path d="M112 74L126 74L120 146H106Z"/><path d="M142 60H156L152 146H138Z"/><path d="M174 60H186L186 140H172Z"/></g><path d="M212 16L232 108L196 86Z" fill="#7fd06a"/></g>
+    <path d="M230 97C242 98 252 95 262 88" fill="none" stroke="#24602c" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="226" cy="78" r="12" fill="#c9e58a"/><circle cx="229" cy="78" r="4.5" fill="#13221a"/>
+  </symbol>
+  <symbol id="iguana" viewBox="0 0 300 220">
+    <path d="M40 220C60 176 120 168 190 172C246 172 284 186 292 220Z" fill="#6f7a70"/><path d="M40 220C60 176 120 168 190 172C140 182 100 190 92 220Z" fill="#94a094"/>
+    <path d="M196 98L198 78L189 96L188 78L178 101L176 84L166 105L162 90L153 109L148 96L139 113L133 102L125 118L118 109L112 124" fill="#2f7a4a"/>
+    <path d="M136 146L112 156L120 174L138 176M192 140L212 154L206 174L224 176" fill="none" stroke="#3b9158" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+    <clipPath id="c2"><path d="M2 190C56 176 84 128 130 114C160 106 186 108 204 94C212 76 238 66 260 78C276 86 278 98 268 104C256 110 242 110 234 112C238 136 226 152 214 154C212 142 208 136 202 138C186 154 160 162 134 160C100 162 60 188 2 190Z"/></clipPath>
+    <g clip-path="url(#c2)"><rect width="300" height="220" fill="#55b36f"/><path d="M60 180C110 150 170 162 206 134L214 170H40Z" fill="#8fd08f"/><g fill="#2f7a4a"><path d="M20 170L34 160V200H20ZM48 150L60 140V200H48ZM74 130L86 120V180H76Z"/></g><path d="M206 112H240V160H206Z" fill="#7cc487"/></g>
+    <circle cx="236" cy="99" r="6" fill="#d8efc6"/><circle cx="252" cy="87" r="5.5" fill="#ffcf4d"/><circle cx="253" cy="87" r="2.8" fill="#13221a"/><path d="M250 102C258 102 266 100 270 97" fill="none" stroke="#256039" stroke-width="2.5" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="monitor" viewBox="0 0 300 220">
+    <path d="M0 220V178C80 166 200 170 300 176V220Z" fill="#8a5a32"/><path d="M0 220V194C90 184 200 190 300 194V220Z" fill="#6d4424"/>
+    <path d="M274 132C284 132 288 128 296 122M284 130C290 132 294 134 298 136" fill="none" stroke="#5a3f86" stroke-width="3" stroke-linecap="round"/>
+    <path d="M122 152L100 166L112 182L130 183M196 146L214 164L208 182L226 183" fill="none" stroke="#7d6843" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+    <clipPath id="c3"><path d="M2 182C46 176 66 140 100 122C134 106 178 108 206 120C218 108 246 104 266 114C282 122 284 134 274 140C256 148 234 150 216 150C198 168 150 174 114 166C84 170 50 190 2 182Z"/></clipPath>
+    <g clip-path="url(#c3)"><rect width="300" height="220" fill="#a58b5c"/><path d="M0 200C70 150 160 176 216 144H290V220H0Z" fill="#cdb585"/>
+      <g fill="#efe0b0" stroke="#5c4a2a" stroke-width="3"><circle cx="118" cy="128" r="6"/><circle cx="142" cy="122" r="6"/><circle cx="166" cy="121" r="6"/><circle cx="190" cy="126" r="6"/><circle cx="108" cy="146" r="6"/><circle cx="131" cy="142" r="6"/><circle cx="155" cy="140" r="6"/><circle cx="179" cy="142" r="6"/><circle cx="82" cy="146" r="5"/><circle cx="64" cy="164" r="4.5"/></g></g>
+    <circle cx="254" cy="121" r="5" fill="#2a1e10"/><circle cx="255.500" cy="119.500" r="1.500" fill="#fff"/><path d="M240 139C254 140 266 138 276 133" fill="none" stroke="#5c4a2a" stroke-width="2.500" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="rabbit" viewBox="0 0 300 220">
+    <path d="M0 220V192C80 182 210 184 300 192V220Z" fill="#c69a3d"/><g stroke="#e6c266" stroke-width="4" stroke-linecap="round"><path d="M16 206L60 194M70 212L120 200M150 208L196 198M214 212L262 200M250 200L290 210"/></g>
+    <circle cx="48" cy="150" r="19" fill="#fff"/>
+    <ellipse cx="180" cy="40" rx="13" ry="39" transform="rotate(-20 180 40)" fill="#8d6a4e"/><ellipse cx="212" cy="36" rx="14" ry="40" transform="rotate(6 212 36)" fill="#ab8462"/><ellipse cx="213" cy="39" rx="6.500" ry="28" transform="rotate(6 213 39)" fill="#edb9a8"/>
+    <path d="M44 156C44 104 92 78 138 88C162 92 178 104 190 118C204 138 206 170 204 196H78C56 194 44 180 44 156Z" fill="#ab8462"/>
+    <path d="M74 196C66 152 104 128 130 146C150 160 146 186 134 196Z" fill="#8d6a4e"/><ellipse cx="116" cy="194" rx="36" ry="9" fill="#c9a585"/><ellipse cx="206" cy="194" rx="22" ry="8" fill="#c9a585"/><path d="M186 122C196 142 194 176 192 194H212C216 164 214 140 208 122Z" fill="#c9a585"/>
+    <ellipse cx="212" cy="100" rx="39" ry="34" fill="#ab8462"/><ellipse cx="234" cy="112" rx="20" ry="16" fill="#e4cdb6"/>
+    <circle cx="219" cy="91" r="7" fill="#22160c"/><circle cx="221.500" cy="88.500" r="2.300" fill="#fff"/><path d="M244 102L254 102L249 109Z" fill="#d9806f"/><path d="M249 109V116M232 114L262 120M234 118L258 128" stroke="#7a5a42" stroke-width="1.800" fill="none" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="python" viewBox="0 0 300 220">
+    <path d="M0 220V182C90 172 210 174 300 182V220Z" fill="#7a5331"/><path d="M0 220V202C90 194 210 196 300 202V220Z" fill="#5f3f24"/>
+    <g fill="none"><ellipse cx="146" cy="164" rx="106" ry="24" stroke="#2f2117" stroke-width="42"/><ellipse cx="146" cy="164" rx="106" ry="26" stroke="#c99a56" stroke-width="22" stroke-dasharray="34 19"/><ellipse cx="146" cy="164" rx="106" ry="26" stroke="#4a3322" stroke-width="7" stroke-dasharray="7 46" stroke-dashoffset="-14"/>
+    <ellipse cx="146" cy="130" rx="76" ry="17" stroke="#3a291c" stroke-width="38"/><ellipse cx="146" cy="130" rx="76" ry="19" stroke="#d8aa64" stroke-width="20" stroke-dasharray="30 17"/><ellipse cx="146" cy="130" rx="76" ry="19" stroke="#4a3322" stroke-width="6" stroke-dasharray="6 41" stroke-dashoffset="-12"/>
+    <path d="M104 104C112 84 156 78 196 92" stroke="#3a291c" stroke-width="32" stroke-linecap="round"/><path d="M106 102C116 84 156 78 186 88" stroke="#d8aa64" stroke-width="15" stroke-dasharray="24 14"/></g>
+    <path d="M184 76C204 66 246 74 256 92C260 102 250 110 236 111C212 114 188 112 180 104Z" fill="#3a291c"/><path d="M188 88C210 82 238 86 252 98C250 106 244 109 236 110C214 112 196 110 184 104Z" fill="#d8aa64"/><path d="M190 84C212 80 236 86 254 96" stroke="#3a291c" stroke-width="5" fill="none"/>
+    <circle cx="232" cy="90" r="4.500" fill="#0e0906"/><circle cx="233.500" cy="88.500" r="1.300" fill="#fff"/><path d="M257 100L272 104M272 104L280 101M272 104L279 109" stroke="#a33c4c" stroke-width="2.500" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="leaves" viewBox="0 0 300 220"><g fill="#3d8a4e"><path d="M0 0H70C50 30 30 34 0 40Z"/><path d="M0 60C34 56 50 78 48 104C22 100 6 88 0 80Z"/><path d="M262 0H300V70C274 56 260 30 262 0Z"/></g><g fill="#2c6d3d"><path d="M0 30C26 28 44 46 44 66C20 66 6 56 0 48Z"/><path d="M300 60C278 64 268 84 274 104C290 100 298 92 300 84Z"/></g></symbol>
+  <symbol id="lamp" viewBox="0 0 300 220"><path d="M128 14H172L222 130H78Z" fill="#fff3c4" opacity=".6"/><path d="M134 0H166L174 16H126Z" fill="#43372a"/><ellipse cx="150" cy="17" rx="20" ry="5" fill="#ffcf4d"/></symbol>
+  <symbol id="moon" viewBox="0 0 300 220"><circle cx="232" cy="38" r="15" fill="#f3ecd0"/><g fill="#f3ecd0"><circle cx="110" cy="26" r="2"/><circle cx="160" cy="46" r="1.800"/><circle cx="196" cy="20" r="2"/><circle cx="80" cy="52" r="1.600"/></g></symbol>
+  <symbol id="sun" viewBox="0 0 300 220"><circle cx="248" cy="36" r="19" fill="#ffc73d"/></symbol>
+</defs></svg>
+
+<header class="band hero"><div class="in">
+  <div class="headline">
+    <div><h1>Exotic pet care guide</h1><p>How to house and feed five popular exotic pets, with a schedule that follows your clock and tells you what is due next.</p></div>
+    <div class="clock"><span id="clock"></span><small id="date"></small></div>
+  </div>
+  <div class="tanks" id="tanks"></div>
+</div></header>
+
+<nav class="band menu" aria-label="Animals"><div class="in" id="menu"></div></nav>
+
+<main>
+  <section class="band note"><div class="in">
+    <div><h4>How the schedules work</h4><p>How often to feed, what to feed, and which supplements to use come from the guides linked under each animal. The guides rarely name clock times, so the times are our suggestion. Your settings and ticks are saved only in this browser.</p></div>
+    <div><h4>Before you get one</h4><p>Reptiles need years of care and a vet who treats them, so find that vet first. Iguanas, chameleons, monitors, and pythons are covered by <a href="https://checklist.cites.org/">CITES trade rules</a>, and many places need a licence to keep them. In Malaysia, check with <a href="https://www.malaysia.gov.my/en/digital-services/perhilitan-license-and-permit-application">PERHILITAN</a>.</p></div>
+  </div></section>
+  <div id="pets"></div>
+  <noscript><p class="band">The guides and live schedules need JavaScript turned on.</p></noscript>
+</main>
+
+<footer class="band"><div class="in">
+  <div><h3>This is general guidance</h3><p>It does not replace a vet who has examined your animal. Age, weight, and health all change how much an animal should eat.</p></div>
+  <div><h3>If something looks wrong</h3><p>Call an exotics vet the same day. A rabbit that has stopped eating is an emergency, so call immediately, whatever the hour.</p></div>
+</div></footer>
+
+<script>
+{
+/* ---------- dates and storage ---------- */
+const $ = id => document.getElementById(id);
+const two = n => String(n).padStart(2, '0');
+const iso = d => `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}`;
+const plus = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+const fromIso = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const gapDays = (a, b) => Math.round((plus(a, 0) - plus(b, 0)) / 864e5);
+const at = (d, t) => { const [h, m] = t.split(':').map(Number); return new Date(d.getFullYear(), d.getMonth(), d.getDate(), h, m); };
+const mod = (a, n) => ((a % n) + n) % n;
+const clockText = d => d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+let mem = {};
+try { mem = JSON.parse(localStorage.getItem('petcare') || '{}') || {}; } catch (e) { mem = {}; }
+const save = () => { try { localStorage.setItem('petcare', JSON.stringify(mem)); } catch (e) { /* private window: nothing is kept */ } };
+
+/* ---------- shared rotations (index 0 = Sunday) ---------- */
+const SALAD = [
+  ['collard greens and dandelion', 'butternut squash', 'a few blueberries'],
+  ['turnip greens and romaine', 'bell pepper', 'a hibiscus flower'],
+  ['collard greens and escarole', 'green beans', 'a little mango'],
+  ['dandelion and bok choy', 'grated carrot', 'a little melon'],
+  ['turnip greens and watercress', 'okra', 'a few raspberries'],
+  ['collard greens and endive', 'yellow squash', 'a hibiscus flower'],
+  ['dandelion and romaine', 'grated sweet potato', 'a little strawberry']];
+const INSECT = ['silkworms', 'dubia roaches', 'crickets', 'locusts', 'dubia roaches', 'crickets', 'locusts'];
+const GREENS = ['romaine, basil, and watercress', 'spring greens, mint, and rocket', 'romaine, coriander, and carrot tops', 'watercress, parsley, and spring greens', 'rocket, basil, and romaine', 'spring greens, coriander, and carrot tops', 'romaine, mint, and watercress'];
+const cap = s => s[0].toUpperCase() + s.slice(1);
+
+/* chameleon dusting: calcium with and without D3 take turns, multivitamin once a week */
+const dust = (d, c) => {
+  const n = c.gap ? Math.round(gapDays(d, c.last) / c.gap) : gapDays(d, new Date(2024, 0, 1));
+  const weekly = d.getDay() === 0 || (d.getDay() === 1 && c.gap && !c.fed(plus(d, -1)));
+  return (mod(n, 2) ? 'calcium with D3' : 'plain calcium') + (weekly ? ', plus the weekly multivitamin' : '');
+};
+const iguanaDust = (d, young) => {
+  const w = d.getDay();
+  if (young) return [0, 1, 3, 5].includes(w) ? 'calcium powder' : [2, 6].includes(w) ? 'multivitamin with vitamin D' : '';
+  return [1, 15].includes(d.getDate()) ? 'multivitamin with vitamin D' : [1, 4].includes(w) ? 'calcium powder' : '';
+};
+
+/* ---------- animals. A task is [time, what, how, is it food] ---------- */
+const PETS = [
+{ id: 'chameleon', name: 'Chameleon', latin: 'Veiled chameleon, Chamaeleo calyptratus',
+  intro: 'A tree-dwelling insect eater that is better watched than held. It drinks water droplets from leaves and usually ignores a bowl.',
+  lit: 'lamp', leaves: 1,
+  stages: [
+    { k: 'young', label: 'Young (still growing)' },
+    { k: 'adult', label: 'Adult (about 1 year and up)', gap: [2, 2, 2] }],
+  start: { stage: 'adult', back: 2 },
+  tasks(d, c) {
+    const y = c.stage === 'young', out = [['06:45', 'Mist the enclosure', 'Wet the leaves well before the lights come on. Avoid spraying its face.'],
+      ['07:00', 'Lights on', 'UVB and daylight for 12 hours. Run the basking lamp for about 3 hours.']];
+    if (c.fed(d)) {
+      out.push(['09:00', y ? 'Feed insects: first half' : 'Feed insects', y ? `Offer 12 to 20 small crickets over the day, more if it is still hungry. Dust with ${dust(d, c)}.` : `4 to 5 large insects, such as roaches, locusts, or silkworms. Dust with ${dust(d, c)}.`, 1]);
+      if (y) out.push(['14:00', 'Feed insects: second half', 'Same small insects, no wider than the head.', 1]);
+    }
+    out.push(['15:00', 'Run the dripper', 'Two hours of slow drips gives it time to drink.'],
+      ['17:30', c.fed(d) ? 'Remove leftover insects' : 'Gut-load the insects', c.fed(d) ? 'Loose insects can bother it overnight.' : 'Feed them well now so they are nutritious tomorrow.'],
+      ['19:00', 'Lights off, then mist', 'Let it cool down and stay dark overnight.']);
+    return out;
+  },
+  week: (d, c) => c.fed(d) ? 'Insects, ' + dust(d, c) : '',
+  mix: [[90, 'Insects', '#8a4b1f'], [10, 'Greens', '#2f7d38']], mixNote: 'Mostly insects, with a little greenery. The guides give no exact split.',
+  good: 'Crickets, dubia roaches, locusts, silkworms, and black soldier fly larvae. Small amounts of dandelion or collard greens. Feed the insects well for 1 to 3 days first.',
+  bad: 'Insects wider than its head. Keep waxworms as a rare treat. Never leave uneaten insects in overnight.',
+  home: [['Enclosure', '60 x 60 x 120 cm or larger, tall, one chameleon only'], ['Basking', '29°C (85°F)'], ['General', '22 to 25°C (72 to 78°F)'], ['Night', '13 to 18°C (55 to 65°F)'], ['Humidity', '40 to 50% by day, 80 to 100% at night'], ['UVB', '12 hours a day, about UVI 3 at the basking branch'], ['Lifespan', '5 to 8 years']],
+  differ: 'PetMD suggests a warmer basking end of 32 to 35°C, humidity under 60%, and more per adult meal (about 12 large crickets). We use the ReptiFiles figures. Ask your vet which suits your setup.',
+  vet: ['Sunken, swollen, or closed eyes', 'Staying dark in colour', 'Swollen joints or trouble gripping', 'Discharge from the nose or mouth', 'Not eating, or very low energy'],
+  src: [['PetMD: Veiled chameleon care sheet', 'https://www.petmd.com/reptile/species/veiled-chameleon', 'Written by a veterinarian'], ['ReptiFiles: Veiled chameleon care sheet', 'https://reptifiles.com/veiled-chameleon-care-sheet', 'Detailed setup guide with lamp and size figures']] },
+
+{ id: 'iguana', name: 'Iguana', latin: 'Green iguana, Iguana iguana',
+  intro: 'A plant eater that starts small and can pass 1.8 metres. Plan for a room-sized enclosure and up to 20 years of care.',
+  lit: 'lamp', leaves: 1,
+  stages: [{ k: 'young', label: 'Young (still growing)' }, { k: 'adult', label: 'Adult (fully grown)' }],
+  start: { stage: 'young' },
+  tasks(d, c) {
+    const s = SALAD[d.getDay()], p = iguanaDust(d, c.stage === 'young');
+    return [['07:00', 'Lights on, wet the enclosure', 'UVB for 12 hours a day, and a good spray to raise the humidity.'],
+      ['08:30', 'Serve the salad', `${cap(s[0])}, with chopped ${s[1]} and ${s[2]} on top.${p ? ` Dust a small portion with ${p} and offer that first.` : ' No supplement today.'}`, 1],
+      ['14:00', 'Light mist', 'Optional. Useful if humidity has dropped below 60%.'],
+      ['17:00', 'Clear leftovers, change the water', 'Wash the bowl or tub. Iguanas often use it as a toilet.'],
+      ['18:30', 'Wet the enclosure again', 'Humidity can climb overnight.'], ['19:00', 'Lights off', 'Keep it warm overnight.']];
+  },
+  week: (d, c) => { const p = iguanaDust(d, c.stage === 'young'); return cap(SALAD[d.getDay()][0]) + (p ? `, ${p}` : ''); },
+  mix: [[60, 'Leafy greens', '#2f7d38'], [30, 'Vegetables', '#a8560f'], [10, 'Fruit', '#a02c4a']], mixNote: 'Split from ReptiFiles.',
+  good: 'Collard, turnip, and dandelion greens, escarole, bok choy, squash, bell pepper, green beans, and okra. Hibiscus flowers and small pieces of fruit.',
+  bad: 'Dog or cat food. Iceberg lettuce and celery, which add little. Go easy on kale, cabbage, spinach, and chard. Insects, eggs, and meat are not needed.',
+  home: [['Enclosure', '3 x 1.5 x 1.8 m for one adult, larger if you can'], ['Basking', 'Surface about 50°C (120°F)'], ['General', '24 to 31°C (75 to 88°F)'], ['Night', '23 to 28°C (73 to 84°F)'], ['Humidity', '60 to 80% by day'], ['UVB', '12 hours a day, UVI 3 to 4 at the basking spot'], ['Lifespan', '15 to 20 years or more']],
+  differ: 'VCA gives a basking end of 32 to 38°C, while ReptiFiles gives a higher surface temperature. VCA also says adults can be fed every other day, and overweight ones less often.',
+  vet: ['Soft or swollen jaw, or swollen legs', 'Trembling or weak legs', 'Not eating or passing droppings', 'Burns from a lamp or heater', 'Very low energy'],
+  src: [['VCA Animal Hospitals: Feeding iguanas', 'https://vcahospitals.com/know-your-pet/iguanas-feeding', 'Diet and supplement schedule from a veterinary group'], ['VCA Animal Hospitals: Housing iguanas', 'https://vcahospitals.com/know-your-pet/iguanas-housing', 'Heat, UVB, and safe flooring'], ['ReptiFiles: Green iguana care', 'https://reptifiles.com/green-iguana-care/', 'Full guide with food lists and enclosure size']] },
+
+{ id: 'monitor', name: 'Savannah monitor', latin: 'Savannah or Bosc monitor, Varanus exanthematicus',
+  intro: 'A strong, clever digger that lives on insects. Pet monitors become overweight easily, so what you leave out matters as much as what you feed.',
+  lit: 'lamp',
+  stages: [{ k: 'young', label: 'Young (still growing)' }, { k: 'adult', label: 'Adult (fully grown)', days: [1, 3, 5] }],
+  start: { stage: 'adult' },
+  tasks(d, c) {
+    const y = c.stage === 'young', out = [['07:00', 'Lights and heat on', 'UVB and the basking lamp for 12 hours.'], ['08:00', 'Change the water', 'The tub should be big enough to soak in.']];
+    if (c.fed(d)) out.push(['11:00', 'Feed insects', `${cap(INSECT[d.getDay()])}, after it has warmed up. Offer what it finishes in one go, and less if it is gaining fat. Dust with calcium${d.getDay() === 1 ? ' and the weekly multivitamin' : ''}. Use calcium without D3 if you have UVB, and with D3 if you don't.`, 1],
+      ['12:00', 'Remove leftover insects', 'Check the burrow entrance too.']);
+    else out.push(['11:00', 'No meal today', 'Rest days help an adult stay lean.']);
+    out.push(['16:00', 'Check the soil and burrow', 'Keep it slightly damp, not wet.'], ['19:00', 'Lights off', 'Let it cool, but not below 22°C (72°F).']);
+    return out;
+  },
+  week: (d, c) => c.fed(d) ? cap(INSECT[d.getDay()]) + ', calcium' + (d.getDay() === 1 ? ', multivitamin' : '') : '',
+  mix: [[92, 'Insects and other invertebrates', '#8a4b1f'], [8, '', '#5a3f86']], mixKey: ['Insects and other invertebrates', 'Whole mouse or fish, only now and then'], mixNote: 'Mostly insects. The guides give no exact split.',
+  good: 'Dubia roaches, crickets, locusts, and silkworms, fed well beforehand. Snails for variety. A lean mouse or whole freshwater fish now and then.',
+  bad: 'A diet built on mice or rats, dog or cat food, processed meat, and goldfish. Keep superworms and waxworms occasional because they are fatty.',
+  home: [['Enclosure', '2.4 x 1.2 x 1.2 m for one adult'], ['Basking', 'Surface 54 to 60°C (130 to 140°F)'], ['Warm side', '29 to 32°C (85 to 90°F)'], ['Cool side', '24 to 27°C (75 to 80°F)'], ['Night', '22 to 26°C (72 to 78°F)'], ['Humidity', '50 to 70%, with a damp burrow'], ['Digging soil', '30 to 60 cm deep'], ['Lifespan', '10 to 15 years']],
+  differ: 'An older Reptiles Magazine article feeds adults daily or every other day and includes more rodents. We follow the exotic vet clinic: adults 2 to 3 times a week, mostly insects. This plan uses three days, so drop to two if it gains fat.',
+  vet: ['A wide, sagging belly or fat tail base', 'Visible hips or ribs', 'Bowed legs, weakness, or a soft jaw', 'Wheezing or bubbles at the nose', 'Not eating, vomiting, or odd droppings'],
+  src: [['Tree of Life Exotic Pet Medical Center: Savannah monitor care', 'https://treeoflifeexotics.vet/education-resource-center/for-clients/lizards/savannah-monitor-care', 'From an exotic animal vet clinic'], ['Zilla: Savannah monitor husbandry handbook', 'https://www.zillarules.com/information/care-sheets/savannah-monitor', 'From a reptile supply brand, made with a herpetological society'], ['Reptiles Magazine: 5 tips for keeping the savannah monitor', 'https://reptilesmagazine.com/?p=8107', 'Older article, useful on housing and digging']] },
+
+{ id: 'rabbit', name: 'Rabbit', latin: 'Domestic rabbit, Oryctolagus cuniculus',
+  intro: 'A social grazer that needs hay all day and another rabbit for company. Its gut has to keep moving, so a skipped meal is serious.',
+  lit: 'sun', weight: 1,
+  stages: [{ k: 'young', label: 'Growing' }, { k: 'adult', label: 'Adult' }],
+  start: { stage: 'adult', kg: 2 },
+  tasks(d, c) {
+    const y = c.stage === 'young', half = Math.round(c.kg * 12.5), g = GREENS[d.getDay()];
+    const nug = y ? `Growing rabbits may need more than the adult amount (${half} g now), so ask your vet.` : `${half} g of nuggets, which is half of today's ${half * 2} g.`;
+    return [['07:00', 'Fresh hay and water', `Pile up hay at least as big as the rabbit, and keep it topped up all day.${y ? ' Alfalfa hay is fine while it is growing.' : ''}`, 1],
+      ['07:30', 'Morning greens and nuggets', `${y ? 'A small amount' : 'A handful'} of ${g}. ${nug}`, 1],
+      ['08:00', 'Health check', 'Look for normal droppings, a clean bottom, and a good appetite.'],
+      ['17:00', 'Afternoon greens and nuggets', `Another ${y ? 'small amount' : 'handful'} of greens and the other half of the nuggets.`, 1],
+      ['17:30', 'Second water change and health check', 'Throw away leftover greens.'],
+      ['21:00', 'Top up the hay', 'Rabbits graze through the night.', 1]];
+  },
+  week: d => 'Hay, ' + GREENS[d.getDay()],
+  mix: [[85, 'Hay and grass', '#8a6410'], [10, '', '#2f7d38'], [5, '', '#a8560f']], mixKey: ['Hay and grass, 85%', 'Leafy greens, 10%', 'Nuggets, 5%'], mixNote: 'Split from the RSPCA.',
+  good: 'Timothy or meadow hay, romaine, spring greens, watercress, rocket, basil, mint, coriander, and carrot tops. A small piece of apple or strawberry once or twice a week.',
+  bad: 'Muesli mixes, avocado, chocolate, onion, garlic, leeks, rhubarb, potato, iceberg lettuce, bread, and lawnmower clippings. Carrots are sugary, so treat them as treats.',
+  home: [['Space', '3 x 2 x 1 m for a pair, available all the time'], ['Company', 'Neutered pair, ideally one male and one female'], ['Temperature', '10 to 20°C (50 to 68°F) is ideal'], ['In hot places', 'Keep them indoors with a fan or air conditioning, shade, and cool water'], ['Lifespan', '8 to 12 years']],
+  differ: 'The RSPCA suggests 25 g of nuggets per kg of body weight, which this schedule uses. PDSA suggests less: one tablespoon a day, or two if the rabbit is over 3.5 kg.',
+  vetTitle: 'Emergency: call a vet now',
+  vet: ['Not eating, or eating much less', 'Few or no droppings', 'Hunched, still, or with a bloated belly', 'Drooling or dropping food', 'Panting, limp, or very hot ears'],
+  src: [['RSPCA: What should rabbits eat?', 'https://www.rspca.org.uk/adviceandwelfare/pets/rabbits/diet/planner', 'Diet planner with amounts and unsafe foods'], ['PDSA: Your rabbit\u2019s diet', 'https://www.pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/rabbits/your-rabbits-diet', 'Vet charity, with long lists of safe greens'], ['RSPCA: A good home for rabbits', 'https://www.rspca.org.uk/adviceandwelfare/pets/rabbits/environment', 'Space, shelter, and temperature'], ['PDSA: Rabbit not eating properly', 'https://pdsa.org.uk/pet-help-and-advice/pet-health-hub/symptoms/my-rabbit-isn-t-eating-properly', 'What to do in an emergency'], ['House Rabbit Society: Healthy rabbit diet', 'https://rabbit.org/?p=1264', 'Includes hay for baby rabbits']] },
+
+{ id: 'python', name: 'Ball python', latin: 'Ball or royal python, Python regius',
+  intro: 'A calm, shy snake that eats whole prey and spends most of the day hiding. Adults go one to two weeks between meals.',
+  lit: 'lamp',
+  stages: [{ k: 'young', label: 'Young (under about 3 years)', gap: [5, 7, 6] }, { k: 'adult', label: 'Adult', gap: [7, 14, 10] }],
+  start: { stage: 'adult', back: 3 },
+  tasks(d, c) {
+    const out = [['07:00', 'Lights on', 'A 12-hour day helps it keep a rhythm.'], ['09:00', 'Change the water', 'Use a bowl big enough to bathe in. Check both hides are clean and dry.']];
+    const since = mod(gapDays(d, c.last), c.gap);
+    if (c.fed(plus(d, 1))) out.push(['20:00', 'Move one rodent to the fridge', 'It thaws overnight, ready for tomorrow.']);
+    if (c.fed(d)) out.push(['19:30', 'Warm the prey', 'Seal it in a bag in hot tap water for 15 to 30 minutes, to 37 to 38°C (98 to 100°F). Never microwave it.'],
+      ['20:00', 'Feed one thawed rodent', 'About as wide as the widest part of the snake. Offer it with long tongs, inside the enclosure.', 1]);
+    else if (since <= 2) out.push(['12:00', since === 2 ? 'No handling until tonight' : 'No handling today', 'Leave it alone for 48 hours after a meal so it can digest.']);
+    else out.push(['18:00', 'Good time to handle it', '10 to 15 minutes is plenty. Skip it if the eyes look cloudy, which means it is about to shed.']);
+    out.push(['19:00', 'Lights off, check the humidity', 'It should rise at night. Wet the substrate if it is low.']);
+    return out;
+  },
+  span: 14,
+  week: (d, c) => c.fed(d) ? 'One thawed rodent' : '',
+  rest: (d, c) => c.fed(plus(d, 1)) ? 'No meal. Thaw prey tonight' : mod(gapDays(d, c.last), c.gap) <= 2 ? 'No meal, no handling' : 'No meal',
+  mix: [[100, 'Whole rodents, frozen then thawed', '#7a3524']], mixNote: 'Whole prey covers its needs, so supplements are rarely required.',
+  good: 'Mice or rats bought frozen, one per meal. Weigh the snake regularly and adjust the size and gap to keep its weight steady.',
+  bad: 'Live prey, which can injure the snake. Anything microwaved or refrozen. Prey that is much wider than its body.',
+  home: [['Enclosure', 'At least as long as the snake, and a third of its length wide and high'], ['Warm hide', '30 to 32°C (86 to 90°F)'], ['Cool side', '22 to 27°C (72 to 80°F)'], ['Night', '21 to 26°C (70 to 78°F)'], ['Humidity', '60 to 80%, higher at night'], ['UVB', 'Low strength, 12 hours a day'], ['Hides', 'At least two: one warm, one cool'], ['Lifespan', '20 to 30 years']],
+  differ: 'The RSPCA suggests 50 to 60% humidity and PetMD 40 to 60%. PetMD feeds young snakes weekly, while the RSPCA says every five or six days. Skipping meals before a shed is normal.',
+  vet: ['Suddenly stops eating, or loses 10% of its weight', 'Wheezing, whistling, or gasping', 'Discharge or redness in the mouth', 'Stuck shed, especially over the eyes', 'Sitting in water for long periods, which can mean mites'],
+  src: [['RSPCA: Royal python care', 'https://www.rspca.org.uk/adviceandwelfare/pets/other/royalpython', 'Animal welfare charity, full care guide'], ['PetMD: Ball python care sheet', 'https://www.petmd.com/reptile/species/ball-python', 'Feeding, thawing, and illness signs'], ['ReptiFiles: Ball python feeding', 'https://reptifiles.com/ball-python/care-guide/ball-python-feeding', 'Prey size and how to thaw it'], ['ReptiFiles: Temperature and humidity', 'https://reptifiles.com/ball-python/care-guide/ball-python-humidity-temperatures', 'Heating, UVB, and humidity figures']] }
+];
+
+/* ---------- settings for one animal ---------- */
+const settings = p => {
+  const m = mem[p.id] || (mem[p.id] = {});
+  const stage = p.stages.find(s => s.k === m.stage) || p.stages.find(s => s.k === p.start.stage);
+  const c = { stage: stage.k, gap: 0, kg: Math.min(10, Math.max(.5, Number(m.kg) || p.start.kg || 2)) };
+  if (p.start.back && !/^\d{4}-\d\d-\d\d$/.test(m.last || '')) { m.last = iso(plus(new Date(), -p.start.back)); m.example = true; save(); }
+  c.last = m.last ? fromIso(m.last) : new Date();
+  if (stage.gap) { const [lo, hi, usual] = stage.gap, g = Number((m.gap || {})[stage.k]); c.gap = g >= lo && g <= hi ? g : usual; }
+  c.fed = d => stage.gap ? mod(gapDays(d, c.last), c.gap) === 0 : stage.days ? stage.days.includes(d.getDay()) : true;
+  c.def = stage;
+  return c;
+};
+const dayTasks = (p, d, c) => p.tasks(d, c).sort((a, b) => a[0].localeCompare(b[0]));
+const nextMeal = (p, c, now) => {
+  for (let i = 0; i < 20; i++) { const d = plus(now, i); for (const t of dayTasks(p, d, c)) if (t[3] && at(d, t[0]) > now) return { when: at(d, t[0]), t }; }
+};
+const wait = (when, now) => {
+  const min = Math.ceil((when - now) / 6e4), days = gapDays(when, now);
+  if (days > 1) return `in ${days} days`;
+  if (days === 1) return 'tomorrow';
+  return min < 60 ? `in ${min} min` : `in ${Math.floor(min / 60)} h ${min % 60} min`;
+};
+const scene = (p, big) => `<div class="scene" data-scene>
+  ${p.leaves ? '<svg viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#leaves"/></svg>' : ''}
+  <svg class="on" viewBox="0 0 300 220" aria-hidden="true"><use href="#${p.lit}"/></svg><svg class="off" viewBox="0 0 300 220" aria-hidden="true"><use href="#moon"/></svg>
+  <svg class="pet" viewBox="0 0 300 220" preserveAspectRatio="xMidYMax slice" ${big ? `role="img" aria-label="Drawing of a ${p.name.toLowerCase()}"` : 'aria-hidden="true"'}><use href="#${p.id}"/></svg></div>`;
+
+/* ---------- fixed parts of the page ---------- */
+$('tanks').innerHTML = PETS.map(p => `<a class="tank" href="#${p.id}-guide">${scene(p)}<div><b>${p.name}</b><span class="when" id="${p.id}-tw"></span><span id="${p.id}-tt"></span></div></a>`).join('');
+$('menu').innerHTML = PETS.map(p => `<a href="#${p.id}-guide">${p.name}</a>`).join('');
+$('pets').innerHTML = PETS.map(p => `<section id="${p.id}-guide" aria-labelledby="${p.id}-h">
+  <div class="band top"><div class="in"><div class="words"><h2 id="${p.id}-h">${p.name}</h2><i>${p.latin}</i><p>${p.intro}</p></div>${scene(p, 1)}</div></div>
+  <div class="band body"><div class="in">
+    <div class="live">
+      <div>
+        <div class="next" id="${p.id}-next"></div>
+        <div class="set">
+          <label for="${p.id}-stage">Age<select id="${p.id}-stage">${p.stages.map(s => `<option value="${s.k}">${s.label}</option>`).join('')}</select></label>
+          ${p.weight ? `<label for="${p.id}-kg">Weight (kg)<input id="${p.id}-kg" type="number" min="0.5" max="10" step="0.1" inputmode="decimal"></label>` : ''}
+          ${p.stages.some(s => s.gap) ? `<label for="${p.id}-last" data-gap>Last meal<input id="${p.id}-last" type="date"></label>` : ''}
+          ${p.stages.some(s => s.gap && s.gap[0] < s.gap[1]) ? `<label for="${p.id}-gap">Feed every<select id="${p.id}-gap"></select></label>` : ''}
+        </div>
+        ${p.start.back ? `<p class="hint" id="${p.id}-hint">The last meal is an example date. Change it to your pet's real one and the schedule will follow.</p>` : ''}
+        <h3>Today's schedule</h3><ol class="day" id="${p.id}-day"></ol>
+      </div>
+      <div><h3>Next ${p.span || 7} days</h3><ol class="week" id="${p.id}-week"></ol></div>
+    </div>
+    <div class="facts">
+      <div><h3>Diet</h3>
+        <div class="mix" aria-hidden="true">${p.mix.map(m => `<span style="width:${m[0]}%;background:${m[2]}">${p.mixKey && !m[1] ? '' : m[0] < 12 && !p.mixKey ? '' : m[1]}</span>`).join('')}</div>
+        <ul class="key">${p.mix.map((m, i) => `<li><i style="background:${m[2]}"></i>${p.mixKey ? p.mixKey[i] : m[1] + (p.id === 'iguana' ? `, ${m[0]}%` : '')}</li>`).join('')}</ul>
+        <p class="soft">${p.mixNote}</p><h4>Good foods</h4><p>${p.good}</p><h4>Avoid or limit</h4><p>${p.bad}</p></div>
+      <div><h3>Home</h3><dl class="home">${p.home.map(h => `<div><dt>${h[0]}</dt><dd>${h[1]}</dd></div>`).join('')}</dl></div>
+      <div class="vet"><h3>${p.vetTitle || 'Call a vet if you see'}</h3><ul>${p.vet.map(v => `<li>${v}</li>`).join('')}</ul></div>
+      <div><h3>Trusted guides</h3><ul class="src">${p.src.map(s => `<li><a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a><br><span class="soft">${s[2]}</span></li>`).join('')}</ul></div>
+      <div style="grid-column:1/-1"><h4>Where the guides disagree</h4><p>${p.differ}</p></div>
+    </div>
+  </div></div></section>`).join('');
+
+/* ---------- live parts ---------- */
+const paint = p => {
+  const now = new Date(), c = settings(p), key = iso(now), m = mem[p.id], n = nextMeal(p, c, now);
+  const done = m.done && m.done.day === key ? m.done.list : [];
+  $(p.id + '-stage').value = c.stage;
+  const kg = $(p.id + '-kg'), last = $(p.id + '-last'), gap = $(p.id + '-gap');
+  if (kg && document.activeElement !== kg) kg.value = c.kg;
+  if (last) { last.parentElement.hidden = !c.def.gap; last.parentElement.style.display = c.def.gap ? '' : 'none'; last.max = key; if (document.activeElement !== last) last.value = iso(c.last); }
+  if (gap) { const [lo, hi] = c.def.gap; gap.innerHTML = Array.from({ length: hi - lo + 1 }, (_, i) => `<option value="${lo + i}">${lo + i} days</option>`).join(''); gap.value = c.gap; }
+
+  const hint = $(p.id + '-hint'); if (hint) hint.hidden = !(m.example && c.def.gap);
+  const day = gapDays(n.when, now), label = day > 1 ? n.when.toLocaleDateString([], { weekday: 'long', day: 'numeric', month: 'long' }) + ', ' : '';
+  $(p.id + '-next').innerHTML = `<b>${n.t[1]} ${wait(n.when, now)}</b>${label}${clockText(n.when)}. ${n.t[2]}`;
+  $(p.id + '-tw').textContent = `Next meal ${wait(n.when, now)}`;
+  $(p.id + '-tt').textContent = (label || '') + clockText(n.when);
+
+  const list = dayTasks(p, now, c), soon = list.findIndex(t => at(now, t[0]) > now);
+  $(p.id + '-day').innerHTML = list.map((t, i) => {
+    const id = `${p.id}-t${i}`, tick = done.includes(t[0] + t[1]);
+    return `<li class="${i === soon ? 'now ' : ''}${soon < 0 || i < soon ? 'past ' : ''}${t[3] ? 'food ' : ''}${tick ? 'done' : ''}"><time>${clockText(at(now, t[0]))}</time><label for="${id}"><b>${t[1]}</b><p>${t[2]}</p></label><input type="checkbox" id="${id}" data-pet="${p.id}" data-key="${t[0] + t[1]}" ${tick ? 'checked' : ''}></li>`;
+  }).join('');
+  $(p.id + '-week').innerHTML = Array.from({ length: p.span || 7 }, (_, i) => {
+    const d = plus(now, i), w = p.week(d, c);
+    return `<li class="${i ? '' : 'today'} ${w ? '' : 'rest'}"><span>${i ? d.toLocaleDateString([], { weekday: 'short', day: 'numeric' }) : 'Today'}</span><span>${w || (p.rest ? p.rest(d, c) : 'No meal')}</span></li>`;
+  }).join('');
+};
+const paintAll = () => {
+  const h = new Date().getHours();
+  document.querySelectorAll('[data-scene]').forEach(s => s.classList.toggle('night', h < 7 || h >= 19));
+  PETS.forEach(paint);
+};
+
+for (const p of PETS) {
+  const set = (name, fn) => { const el = $(`${p.id}-${name}`); if (el) el.onchange = () => { fn(mem[p.id], el.value); save(); el.blur(); paint(p); }; };
+  set('stage', (m, v) => { m.stage = v; });
+  set('kg', (m, v) => { m.kg = v; });
+  set('last', (m, v) => { if (v && v <= iso(new Date())) { m.last = v; m.example = false; } });
+  set('gap', (m, v) => { (m.gap = m.gap || {})[settings(p).stage] = Number(v); });
+}
+$('pets').addEventListener('change', e => {
+  const el = e.target; if (!el.dataset.key) return;
+  const m = mem[el.dataset.pet], key = iso(new Date());
+  if (!m.done || m.done.day !== key) m.done = { day: key, list: [] };
+  m.done.list = m.done.list.filter(k => k !== el.dataset.key);
+  if (el.checked) m.done.list.push(el.dataset.key);
+  el.closest('li').classList.toggle('done', el.checked);
+  save();
+});
+
+let minute = '';
+const tick = () => {
+  const now = new Date();
+  $('clock').textContent = now.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', second: '2-digit' });
+  $('date').textContent = now.toLocaleDateString([], { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  const m = iso(now) + clockText(now);
+  if (m !== minute) { minute = m; paintAll(); }
+};
+tick();
+setInterval(tick, 1000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kitchen (demo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="../../assets/icon.svg">
+<link rel="stylesheet" href="../demo-bar.css">
+</head>
+<body class="staff">
+<div class="demo-bar"><a href="../../index.html#food-stall">Back to portfolio</a><p>Demo with sample orders, saved in this browser only. Place an order, then find it on the kitchen board.</p><div class="demo-switch"><a href="index.html">Customer</a><a href="kitchen.html" aria-current=page>Staff</a></div><button id="reset" type="button">Reset demo</button></div>
+<nav><a href="kitchen.html">Kitchen</a><a href="menu.html">Menu and stock</a><a href="sales.html">Sales</a></nav>
+<main><p class="error" id="error" role="alert"></p>
+<div class="board">
+  <section><h2>New <span id="n-new"></span></h2><div id="new"></div></section>
+  <section><h2>Cooking <span id="n-cooking"></span></h2><div id="cooking"></div></section>
+  <section><h2>Ready <span id="n-ready"></span></h2><div id="ready"></div></section>
+</div></main>
+<script src="demo.js"></script>
+<script src="kitchen.js"></script>
+</body>
+</html>

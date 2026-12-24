@@ -1,0 +1,129 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Profile</title>
+  <link href="static/vendor/bootstrap-5.3.3/bootstrap.min.css" rel="stylesheet">
+  <link href="static/style.css" rel="stylesheet">
+  <script src="static/app.js" defer></script>
+<link rel="icon" href="../../assets/icon.svg">
+<link rel="stylesheet" href="../demo-bar.css">
+<style>code{overflow-wrap:anywhere}</style>
+<script src="demo.js" defer></script>
+</head>
+<body class="d-flex flex-column min-vh-100 has-user ">
+<div class="demo-bar"><a href="../../index.html#regression-tracing">Back to portfolio</a><p>The real pages with made-up cases, view only. Buttons that change something are switched off.</p></div>
+<a class="skip-link visually-hidden-focusable" href="#content">Skip to main content</a>
+<header class="site-header">
+  <div class="container site-header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.4" fill="currentColor"/><circle cx="6" cy="19" r="2.4" fill="currentColor"/><circle cx="18" cy="9" r="2.4" fill="currentColor"/><path d="M6 7.4v9.2M18 11.4c0 4.2-6.5 3.2-12 6.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </span>
+      <span>Regression Tracing</span>
+    </a>
+    <div class="user-menu">
+      <a href="profile.html" title="Your profile"><span class="avatar" aria-hidden="true">A</span><span>ali</span></a>
+      
+    </div>
+  </div>
+</header>
+<div class="subhead">
+  <div class="container">
+    <div class="repo-title">
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2.5C3 1.7 3.7 1 4.5 1H13v11H4.5c-.8 0-1.5.7-1.5 1.5v-11z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M4.5 12H13v2.5H4.5c-.8 0-1.5-.7-1.5-1.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+      <span class="owner">sample-team</span><span class="sep">/</span><strong>library-app</strong>
+      <span class="Label">branch main</span>
+    </div>
+    <nav class="tabs" aria-label="Main">
+      <ul class="nav">
+        <li class="nav-item"><a class="nav-link" href="index.html">Cases</a></li>
+        <li class="nav-item"><a class="nav-link" href="dashboard.html">Dashboard</a></li>
+        <li class="nav-item"><a class="nav-link" href="report.html">Report regression</a></li>
+        <li class="nav-item"><a class="nav-link" href="repository.html">Repository</a></li>
+        <li class="nav-item"><a class="nav-link" href="team.html">Team settings</a></li>
+      </ul>
+    </nav>
+  </div>
+</div>
+<div class="container flex-grow-1">
+  <div class="row">
+    <aside class="col-lg-3 col-xl-2 pt-3 pt-lg-4 repo-rail" aria-label="Your repositories">
+      <details class="repo-menu" open>
+        <summary class="d-lg-none">
+          <span class="d-block small text-muted">Repository</span>
+          <strong class="d-block text-break">sample-team/library-app</strong>
+        </summary>
+        <h2 class="rail-title d-none d-lg-block">Repositories</h2>
+        <div class="list-group">
+          <form method="post" action="#">
+            <input type="hidden" name="team_id" value="1">
+            <input type="hidden" name="page" value="/profile">
+            <button class="list-group-item list-group-item-action text-start active"
+                    aria-current="true" title="sample-team/library-app, branch main">
+              <span class="d-block text-break">sample-team/library-app</span>
+              <small class="d-block text-break">branch main</small>
+            </button>
+          </form>
+        </div>
+        <a class="btn btn-sm btn-outline-secondary mt-2 w-100" href="repository.html">+ Connect repository</a>
+      </details>
+    </aside>
+    <main id="content" tabindex="-1" class="col-lg-9 col-xl-10">
+<div class="page-header">
+  <h1 class="page-title">Profile</h1>
+  <p class="page-sub">Used to match commits to you and to mention you in Discord.</p>
+</div>
+<div class="row g-4 page-grid">
+  <div class="col-xl-6">
+    <form method="post" class="form-card">
+      <div class="mb-3">
+        <label class="form-label" for="commit_emails">Commit email addresses</label>
+        <textarea class="form-control" id="commit_emails" name="commit_emails" rows="3" spellcheck="false">ali@example.com</textarea>
+        <div class="form-text">One per line. Used to match your commits to you.</div>
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="discord_user_id">Discord user ID</label>
+        <input class="form-control" id="discord_user_id" name="discord_user_id" value="100000000000000001"
+               inputmode="numeric" autocomplete="off">
+        <div class="form-text">Lets the Discord message mention you.</div>
+      </div>
+      <div class="border-top pt-3">
+        <button class="btn btn-primary" data-busy="Saving&hellip;">Update profile</button>
+      </div>
+    </form>
+  </div>
+  <div class="col-xl-6">
+    <section class="Box mb-4" aria-labelledby="account-title">
+      <div class="account-head">
+        <span class="avatar" aria-hidden="true">A</span>
+        <div><h2 id="account-title" class="h6 mb-0">ali</h2><span class="text-muted">Signed in</span></div>
+      </div>
+      <dl class="fact-list">
+        <div><dt>Commit emails</dt>
+          <dd><span class="Label Label--accent">1 saved</span></dd></div>
+        <div><dt>Discord user ID</dt>
+          <dd><span class="Label Label--accent">added</span></dd></div>
+      </dl>
+    </section>
+    <section class="Box" aria-labelledby="where-title">
+      <div class="Box-header"><h2 id="where-title">Where to find these</h2></div>
+      <ul class="step-list">
+        <li><div><strong>Commit email</strong>
+          <span class="step-note">In your project, run <code>git config user.email</code>. Add every address you commit with, one per line.</span></div></li>
+        <li><div><strong>Discord user ID</strong>
+          <span class="step-note">In Discord, open Settings, then Advanced, and turn on Developer Mode. Then right-click your name and choose Copy User ID.</span></div></li>
+      </ul>
+    </section>
+  </div>
+</div>
+    </main>
+  </div>
+</div>
+<footer class="site-footer">
+  <div class="container">Regression Tracing System · BIC3203 Team H</div>
+</footer>
+</body>
+</html>

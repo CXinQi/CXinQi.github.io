@@ -1,0 +1,352 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Case 3 of sample-team/library-app</title>
+  <link href="static/vendor/bootstrap-5.3.3/bootstrap.min.css" rel="stylesheet">
+  <link href="static/style.css" rel="stylesheet">
+  <script src="static/app.js" defer></script>
+<link rel="icon" href="../../assets/icon.svg">
+<link rel="stylesheet" href="../demo-bar.css">
+<style>code{overflow-wrap:anywhere}</style>
+<script src="demo.js" defer></script>
+</head>
+<body class="d-flex flex-column min-vh-100 has-user ">
+<div class="demo-bar"><a href="../../index.html#regression-tracing">Back to portfolio</a><p>The real pages with made-up cases, view only. Buttons that change something are switched off.</p></div>
+<a class="skip-link visually-hidden-focusable" href="#content">Skip to main content</a>
+<header class="site-header">
+  <div class="container site-header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.4" fill="currentColor"/><circle cx="6" cy="19" r="2.4" fill="currentColor"/><circle cx="18" cy="9" r="2.4" fill="currentColor"/><path d="M6 7.4v9.2M18 11.4c0 4.2-6.5 3.2-12 6.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </span>
+      <span>Regression Tracing</span>
+    </a>
+    <div class="user-menu">
+      <a href="profile.html" title="Your profile"><span class="avatar" aria-hidden="true">A</span><span>ali</span></a>
+      
+    </div>
+  </div>
+</header>
+<div class="subhead">
+  <div class="container">
+    <div class="repo-title">
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2.5C3 1.7 3.7 1 4.5 1H13v11H4.5c-.8 0-1.5.7-1.5 1.5v-11z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M4.5 12H13v2.5H4.5c-.8 0-1.5-.7-1.5-1.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+      <span class="owner">sample-team</span><span class="sep">/</span><strong>library-app</strong>
+      <span class="Label">branch main</span>
+    </div>
+    <nav class="tabs" aria-label="Main">
+      <ul class="nav">
+        <li class="nav-item"><a class="nav-link active" href="index.html" aria-current="page">Cases</a></li>
+        <li class="nav-item"><a class="nav-link" href="dashboard.html">Dashboard</a></li>
+        <li class="nav-item"><a class="nav-link" href="report.html">Report regression</a></li>
+        <li class="nav-item"><a class="nav-link" href="repository.html">Repository</a></li>
+        <li class="nav-item"><a class="nav-link" href="team.html">Team settings</a></li>
+      </ul>
+    </nav>
+  </div>
+</div>
+<div class="container flex-grow-1">
+  <div class="row">
+    <aside class="col-lg-3 col-xl-2 pt-3 pt-lg-4 repo-rail" aria-label="Your repositories">
+      <details class="repo-menu" open>
+        <summary class="d-lg-none">
+          <span class="d-block small text-muted">Repository</span>
+          <strong class="d-block text-break">sample-team/library-app</strong>
+        </summary>
+        <h2 class="rail-title d-none d-lg-block">Repositories</h2>
+        <div class="list-group">
+          <form method="post" action="#">
+            <input type="hidden" name="team_id" value="1">
+            <input type="hidden" name="page" value="/cases/3">
+            <button class="list-group-item list-group-item-action text-start active"
+                    aria-current="true" title="sample-team/library-app, branch main">
+              <span class="d-block text-break">sample-team/library-app</span>
+              <small class="d-block text-break">branch main</small>
+            </button>
+          </form>
+        </div>
+        <a class="btn btn-sm btn-outline-secondary mt-2 w-100" href="repository.html">+ Connect repository</a>
+      </details>
+    </aside>
+    <main id="content" tabindex="-1" class="col-lg-9 col-xl-10">
+<div class="page-header d-block pb-3">
+  <h1 class="issue-title">Case 3<span class="issue-number">sample-team/library-app</span></h1>
+  <div class="issue-meta d-flex flex-wrap align-items-center gap-2">
+    <span class="State State--fixed"><span class="State-dot" aria-hidden="true"></span>Fixed</span>
+    <span>
+      Commit <code>8953cc6b</code> by <strong>ravi</strong> broke
+      <code>tests/test_search.py::test_search_empty_title</code>.
+    </span>
+  </div>
+</div>
+<div class="row g-4">
+  <div class="col-lg-9">
+    <section class="Box mb-4" aria-labelledby="explanation-title">
+      <div class="Box-header"><h2 id="explanation-title">Explanation</h2></div>
+      <div class="Box-body">
+        <p class="explanation-text">The check for an empty title was removed from search_books(), so searching with no title now raises an error.</p>
+        <p class="text-muted mt-3 mb-0">Suspect function: <code>search_books</code></p>
+      </div>
+    </section>
+    <section class="Box mb-4" aria-labelledby="commit-title">
+      <div class="Box-header d-flex flex-wrap align-items-center justify-content-between gap-2">
+        <h2 id="commit-title">Guilty commit</h2>
+        <code>8953cc6b</code>
+      </div>
+      <div class="Box-body"><p class="commit-message">Simplify search</p></div>
+    </section>
+    <h2 class="section-title">Steps of the search</h2>
+    <ol class="timeline Box case-steps">
+      <li class="timeline-item">
+        <span class="timeline-badge" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <div class="timeline-body">
+          <div class="d-flex flex-wrap justify-content-between gap-2">
+            <strong>Detect</strong>
+            <small class="text-muted">
+              10 Nov 15:09:02
+               &middot; 2.0 s
+            </small>
+          </div>
+          <div class=""><span class="visually-hidden">OK: </span>1 test that passed before now fails.</div>
+          <ul class="small text-muted mb-0 mt-1"><li>tests/test_search.py::test_search_empty_title: AttributeError: &#39;NoneType&#39; object has no attribute &#39;lower&#39;</li></ul>
+          <details class="small mt-1"><summary class="text-muted">Raw data</summary><pre class="mb-0 raw-step">{
+  &#34;failures&#34;: {
+    &#34;tests/test_search.py::test_search_empty_title&#34;: {
+      &#34;message&#34;: &#34;AttributeError: &#39;NoneType&#39; object has no attribute &#39;lower&#39;&#34;
+    }
+  }
+}</pre></details>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-badge" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <div class="timeline-body">
+          <div class="d-flex flex-wrap justify-content-between gap-2">
+            <strong>Triage</strong>
+            <small class="text-muted">
+              10 Nov 15:09:16
+               &middot; 14.0 s
+            </small>
+          </div>
+          <div class=""><span class="visually-hidden">OK: </span>Real failure: it fails every time on the new commit and passes every time on the last good one.</div>
+          <details class="small mt-1"><summary class="text-muted">Raw data</summary><pre class="mb-0 raw-step">{
+  &#34;result&#34;: &#34;REAL&#34;,
+  &#34;tests&#34;: {
+    &#34;tests/test_search.py::test_search_empty_title&#34;: &#34;REAL&#34;
+  }
+}</pre></details>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-badge" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <div class="timeline-body">
+          <div class="d-flex flex-wrap justify-content-between gap-2">
+            <strong>Bisect</strong>
+            <small class="text-muted">
+              10 Nov 15:09:30
+               &middot; 14.0 s
+            </small>
+          </div>
+          <div class=""><span class="visually-hidden">OK: </span>Guilty commit 8953cc6 by Ravi.</div>
+          <ul class="small text-muted mb-0 mt-1"><li>Confirmed: it fails 3 of 3 times and the commit before it passes 3 of 3 times.</li></ul>
+          <details class="small mt-1"><summary class="text-muted">Raw data</summary><pre class="mb-0 raw-step">{
+  &#34;culprit&#34;: &#34;8953cc6b1ca0738b23618bfb2dc5958b3adee624&#34;,
+  &#34;confirmed&#34;: true,
+  &#34;skipped&#34;: [],
+  &#34;author_email&#34;: &#34;ravi@example.com&#34;,
+  &#34;author_name&#34;: &#34;Ravi&#34;
+}</pre></details>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-badge" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <div class="timeline-body">
+          <div class="d-flex flex-wrap justify-content-between gap-2">
+            <strong>Evidence</strong>
+            <small class="text-muted">
+              10 Nov 15:09:31
+               &middot; 1.0 s
+            </small>
+          </div>
+          <div class=""><span class="visually-hidden">OK: </span>Evidence for the AI: 1291 tokens (failure, call path, diff, functions, test).</div>
+          <details class="small mt-1"><summary class="text-muted">Raw data</summary><pre class="mb-0 raw-step">{
+  &#34;tokens&#34;: 1291,
+  &#34;dropped&#34;: [],
+  &#34;parts&#34;: [
+    &#34;failure&#34;,
+    &#34;call_path&#34;,
+    &#34;diff&#34;,
+    &#34;functions&#34;,
+    &#34;test&#34;
+  ]
+}</pre></details>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-badge" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <div class="timeline-body">
+          <div class="d-flex flex-wrap justify-content-between gap-2">
+            <strong>Rules</strong>
+            <small class="text-muted">
+              10 Nov 15:09:31
+               &middot; 0.0 s
+            </small>
+          </div>
+          <div class=""><span class="visually-hidden">OK: </span>Rule found the bug type: none check removed.</div>
+          <details class="small mt-1"><summary class="text-muted">Raw data</summary><pre class="mb-0 raw-step">{
+  &#34;bug_type&#34;: &#34;none_check_removed&#34;
+}</pre></details>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-badge" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <div class="timeline-body">
+          <div class="d-flex flex-wrap justify-content-between gap-2">
+            <strong>AI explanation</strong>
+            <small class="text-muted">
+              10 Nov 15:09:39
+               &middot; 8.0 s
+            </small>
+          </div>
+          <div class=""><span class="visually-hidden">OK: </span>AI says: none check removed, in search_books.</div>
+          <ul class="small text-muted mb-0 mt-1"><li>The check for an empty title was removed from search_books(), so searching with no title now raises an error.</li></ul>
+          <details class="small mt-1"><summary class="text-muted">Raw data</summary><pre class="mb-0 raw-step">{
+  &#34;bug_type&#34;: &#34;none_check_removed&#34;,
+  &#34;suspect_function&#34;: &#34;search_books&#34;,
+  &#34;explanation&#34;: &#34;The check for an empty title was removed from search_books(), so searching with no title now raises an error.&#34;,
+  &#34;not_sure&#34;: false
+}</pre></details>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-badge" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <div class="timeline-body">
+          <div class="d-flex flex-wrap justify-content-between gap-2">
+            <strong>Verify</strong>
+            <small class="text-muted">
+              10 Nov 15:09:39
+               &middot; 0.0 s
+            </small>
+          </div>
+          <div class=""><span class="visually-hidden">OK: </span>Evidence level: supported.</div>
+          <ul class="small text-muted mb-0 mt-1"><li>Passed: answer format, every name is in the evidence, agrees with the rule, no mentions, links or code blocks, the AI was sure.</li></ul>
+          <details class="small mt-1"><summary class="text-muted">Raw data</summary><pre class="mb-0 raw-step">{
+  &#34;level&#34;: &#34;supported&#34;,
+  &#34;checks&#34;: {
+    &#34;format&#34;: true,
+    &#34;names_exist&#34;: true,
+    &#34;rule_agrees&#34;: true,
+    &#34;safe_text&#34;: true,
+    &#34;sure&#34;: true
+  }
+}</pre></details>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-badge" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <div class="timeline-body">
+          <div class="d-flex flex-wrap justify-content-between gap-2">
+            <strong>Notify</strong>
+            <small class="text-muted">
+              10 Nov 15:09:40
+               &middot; 1.0 s
+            </small>
+          </div>
+          <div class=""><span class="visually-hidden">OK: </span>Discord message sent to the team.</div>
+          <details class="small mt-1"><summary class="text-muted">Raw data</summary><pre class="mb-0 raw-step">{
+  &#34;sent&#34;: true,
+  &#34;message_id&#34;: &#34;sample&#34;,
+  &#34;error&#34;: null
+}</pre></details>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-badge" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <div class="timeline-body">
+          <div class="d-flex flex-wrap justify-content-between gap-2">
+            <strong>Fix check</strong>
+            <small class="text-muted">
+              11 Nov 00:09:00
+               &middot; 14.0 s
+            </small>
+          </div>
+          <div class=""><span class="visually-hidden">OK: </span>The test passes again on commit fa2dd3c, so the case is closed as fixed.</div>
+          <details class="small mt-1"><summary class="text-muted">Raw data</summary><pre class="mb-0 raw-step">{
+  &#34;state&#34;: &#34;FIXED&#34;,
+  &#34;commit&#34;: &#34;fa2dd3ca937394bf499385f4a9402e6402c31c7f&#34;
+}</pre></details>
+        </div>
+      </li>
+    </ol>
+  </div>
+  <aside class="col-lg-3" aria-label="Case details">
+  <div class="case-side">
+    <div class="side-section">
+      <h2 class="side-heading">Author</h2>
+      <span class="avatar avatar--light me-1" aria-hidden="true">R</span><strong>ravi</strong>
+    </div>
+    <div class="side-section">
+      <h2 class="side-heading">Bug type</h2>
+      <span class="Label Label--accent">none check removed</span>
+      <small class="text-muted">(rule)</small>
+      <details class="side-edit">
+        <summary>Correct the bug type</summary>
+        <form method="post" action="#" class="mt-2">
+          <label class="visually-hidden" for="bug_type">Bug type</label>
+          <select class="form-select mb-2" id="bug_type" name="bug_type"><option >condition_changed</option><option selected>none_check_removed</option><option >off_by_one</option><option >wrong_calculation</option><option >signature_mismatch</option><option >return_value_changed</option><option >error_handling_changed</option><option >dependency_config</option><option >other</option></select>
+          <button class="btn btn-sm btn-outline-secondary" data-busy="Saving&hellip;">Save bug type</button>
+        </form>
+      </details>
+    </div>
+    <div class="side-section">
+      <h2 class="side-heading">Evidence level</h2>
+      supported
+    </div>
+    <div class="side-section">
+      <h2 class="side-heading">Failing test</h2>
+      <code class="d-block mb-1 text-break">tests/test_search.py::test_search_empty_title</code>
+    </div>
+    <div class="side-section">
+      <h2 class="side-heading">Good / bad commit</h2>
+      <code>193a0859</code> / <code>7b387cff</code>
+    </div>
+    <div class="side-section">
+      <h2 class="side-heading">Opened</h2>
+      10 Nov 2026 15:09
+    </div>
+    <div class="side-section">
+      <h2 class="side-heading">Fixed</h2>
+      11 Nov 2026 00:09
+    </div>
+  </div>
+  </aside>
+</div>
+    </main>
+  </div>
+</div>
+<footer class="site-footer">
+  <div class="container">Regression Tracing System · BIC3203 Team H</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,13 @@
+/* The strip at the top of every demo: what it is, and the way back. */
+.demo-bar{all:initial;box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding:9px 16px;background:#14110e;color:#f3eadc;font:14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;position:relative;z-index:200}
+.demo-bar *{all:unset;box-sizing:border-box;font:inherit;color:inherit}
+.demo-bar a,.demo-bar button{cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:3px 0}
+.demo-bar a:hover,.demo-bar button:hover{color:#d9b48a}
+.demo-bar a:focus-visible,.demo-bar button:focus-visible{outline:2px solid #d9b48a;outline-offset:3px;border-radius:2px}
+.demo-bar p{display:block;flex:1 1 260px}
+.demo-bar .demo-switch{display:flex;flex-wrap:wrap;gap:4px 6px}
+.demo-bar .demo-switch a,.demo-bar .demo-switch button{text-decoration:none;padding:4px 11px;border:1px solid #5d5145;border-radius:4px}
+.demo-bar .demo-switch [aria-current]{background:#d9b48a;border-color:#d9b48a;color:#14110e}
+.demo-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);max-width:min(92vw,480px);background:#14110e;color:#f3eadc;border:1px solid #5d5145;border-radius:6px;padding:12px 18px;font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;z-index:300}
+.demo-toast:empty{display:none}
+@media print{.demo-bar,.demo-toast{display:none!important}}

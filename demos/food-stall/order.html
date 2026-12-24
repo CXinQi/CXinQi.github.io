@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your order (demo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="../../assets/icon.svg">
+<link rel="stylesheet" href="../demo-bar.css">
+</head>
+<body class="shop status">
+<div class="demo-bar"><a href="../../index.html#food-stall">Back to portfolio</a><p>Demo with sample orders, saved in this browser only. Place an order, then find it on the kitchen board.</p><div class="demo-switch"><a href="index.html" aria-current=page>Customer</a><a href="kitchen.html">Staff</a></div><button id="reset" type="button">Reset demo</button></div>
+<main id="missing" hidden><h1>Order not found</h1><p><a href="index.html">Go back to the menu</a>.</p></main>
+<header id="banner">
+  <div><p>Order number</p><strong id="number"></strong><h1 id="headline"></h1><p id="detail" aria-live="polite"></p></div>
+</header>
+<main id="found">
+  <ol class="steps" id="steps"><li data-step="new">Received</li><li data-step="cooking">Cooking</li><li data-step="ready">Ready</li></ol>
+  <h2 id="for"></h2>
+  <table><tbody id="lines"></tbody></table>
+  <p id="note"></p>
+  <p>Keep this page open. It updates by itself. To move the order along, open the <a href="kitchen.html" target="_blank">kitchen board in a new tab</a>.</p><p><a href="index.html">Order something else</a></p>
+</main>
+<script src="demo.js"></script>
+<script>if (draw.order()) document.body.append(el('script', { src: 'status.js' }));</script>
+</body>
+</html>

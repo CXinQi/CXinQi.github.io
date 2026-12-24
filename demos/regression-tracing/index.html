@@ -1,0 +1,216 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Regression Cases</title>
+  <link href="static/vendor/bootstrap-5.3.3/bootstrap.min.css" rel="stylesheet">
+  <link href="static/style.css" rel="stylesheet">
+  <script src="static/app.js" defer></script>
+<link rel="icon" href="../../assets/icon.svg">
+<link rel="stylesheet" href="../demo-bar.css">
+<style>code{overflow-wrap:anywhere}</style>
+<script src="demo.js" defer></script>
+</head>
+<body class="d-flex flex-column min-vh-100 has-user ">
+<div class="demo-bar"><a href="../../index.html#regression-tracing">Back to portfolio</a><p>The real pages with made-up cases, view only. Buttons that change something are switched off.</p></div>
+<a class="skip-link visually-hidden-focusable" href="#content">Skip to main content</a>
+<header class="site-header">
+  <div class="container site-header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.4" fill="currentColor"/><circle cx="6" cy="19" r="2.4" fill="currentColor"/><circle cx="18" cy="9" r="2.4" fill="currentColor"/><path d="M6 7.4v9.2M18 11.4c0 4.2-6.5 3.2-12 6.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </span>
+      <span>Regression Tracing</span>
+    </a>
+    <div class="user-menu">
+      <a href="profile.html" title="Your profile"><span class="avatar" aria-hidden="true">A</span><span>ali</span></a>
+      
+    </div>
+  </div>
+</header>
+<div class="subhead">
+  <div class="container">
+    <div class="repo-title">
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2.5C3 1.7 3.7 1 4.5 1H13v11H4.5c-.8 0-1.5.7-1.5 1.5v-11z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M4.5 12H13v2.5H4.5c-.8 0-1.5-.7-1.5-1.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+      <span class="owner">sample-team</span><span class="sep">/</span><strong>library-app</strong>
+      <span class="Label">branch main</span>
+    </div>
+    <nav class="tabs" aria-label="Main">
+      <ul class="nav">
+        <li class="nav-item"><a class="nav-link active" href="index.html" aria-current="page">Cases</a></li>
+        <li class="nav-item"><a class="nav-link" href="dashboard.html">Dashboard</a></li>
+        <li class="nav-item"><a class="nav-link" href="report.html">Report regression</a></li>
+        <li class="nav-item"><a class="nav-link" href="repository.html">Repository</a></li>
+        <li class="nav-item"><a class="nav-link" href="team.html">Team settings</a></li>
+      </ul>
+    </nav>
+  </div>
+</div>
+<div class="container flex-grow-1">
+  <div class="row">
+    <aside class="col-lg-3 col-xl-2 pt-3 pt-lg-4 repo-rail" aria-label="Your repositories">
+      <details class="repo-menu" open>
+        <summary class="d-lg-none">
+          <span class="d-block small text-muted">Repository</span>
+          <strong class="d-block text-break">sample-team/library-app</strong>
+        </summary>
+        <h2 class="rail-title d-none d-lg-block">Repositories</h2>
+        <div class="list-group">
+          <form method="post" action="#">
+            <input type="hidden" name="team_id" value="1">
+            <input type="hidden" name="page" value="/cases">
+            <button class="list-group-item list-group-item-action text-start active"
+                    aria-current="true" title="sample-team/library-app, branch main">
+              <span class="d-block text-break">sample-team/library-app</span>
+              <small class="d-block text-break">branch main</small>
+            </button>
+          </form>
+        </div>
+        <a class="btn btn-sm btn-outline-secondary mt-2 w-100" href="repository.html">+ Connect repository</a>
+      </details>
+    </aside>
+    <main id="content" tabindex="-1" class="col-lg-9 col-xl-10">
+<div class="page-header">
+  <h1 class="page-title">Regression cases</h1>
+  <a class="btn btn-primary" href="report.html">Report regression</a>
+</div>
+<form method="get">
+  <div class="d-flex gap-2 mb-3">
+    <input class="form-control" id="q" name="q" value="" aria-label="Search by failing test name or file"
+           placeholder="Search by failing test name or file">
+    <button class="btn btn-outline-secondary">Search</button>
+  </div>
+  <div class="Box">
+    <div class="Box-header d-flex flex-wrap align-items-center justify-content-between gap-2">
+      <div>10 case(s)</div>
+      <div class="d-flex flex-wrap align-items-center gap-2 filter-selects fw-normal">
+        <label class="visually-hidden" for="status">Status</label>
+        <select class="form-select form-select-sm" id="status" name="status" onchange="this.form.submit()">
+          <option value="">Status: any</option>
+          <option value="DETECTED" >Detected</option><option value="TRIAGING" >Triaging</option><option value="CONFIRMED" >Confirmed</option><option value="BISECTING" >Bisecting</option><option value="CULPRIT_FOUND" >Culprit found</option><option value="EXPLAINING" >Explaining</option><option value="NOTIFYING" >Notifying</option><option value="NOTIFIED" >Notified</option><option value="NOTIFY_FAILED" >Notify failed</option><option value="FIXED" >Fixed</option><option value="TEST_REMOVED" >Test removed</option><option value="FLAKY" >Flaky</option><option value="ENV_DRIFT" >Env drift</option><option value="INCONCLUSIVE" >Inconclusive</option><option value="ERROR" >Error</option>
+        </select>
+        <label class="visually-hidden" for="bug_type">Bug type</label>
+        <select class="form-select form-select-sm" id="bug_type" name="bug_type" onchange="this.form.submit()">
+          <option value="">Bug type: any</option>
+          <option value="condition_changed" >condition changed</option><option value="none_check_removed" >none check removed</option><option value="off_by_one" >off by one</option><option value="wrong_calculation" >wrong calculation</option><option value="signature_mismatch" >signature mismatch</option><option value="return_value_changed" >return value changed</option><option value="error_handling_changed" >error handling changed</option><option value="dependency_config" >dependency config</option><option value="other" >other</option>
+        </select>
+        <label class="visually-hidden" for="author">Author</label>
+        <select class="form-select form-select-sm" id="author" name="author" onchange="this.form.submit()">
+          <option value="">Author: anyone</option>
+          <option value="ali" >ali</option><option value="mei" >mei</option><option value="ravi" >ravi</option><option value="sara" >sara</option>
+        </select>
+        <label class="small text-muted" for="date_from">Opened from</label>
+        <input class="form-control form-control-sm" type="date" id="date_from" name="date_from" value="" onchange="this.form.submit()">
+        <label class="small text-muted" for="date_to">to</label>
+        <input class="form-control form-control-sm" type="date" id="date_to" name="date_to" value="" onchange="this.form.submit()">
+      </div>
+    </div>
+    <div class="table-responsive">
+      <table class="table table-hover align-middle case-table">
+        <thead><tr><th scope="col">#</th><th scope="col">Status</th><th scope="col">Failing test</th><th scope="col" class="d-none d-md-table-cell">Guilty commit</th><th scope="col" class="d-none d-md-table-cell">Author</th><th scope="col" class="d-none d-md-table-cell">Bug type</th><th scope="col" class="d-none d-md-table-cell">Opened (MYT)</th></tr></thead>
+        <tbody>
+          <tr class="case-row" data-opened="2026-12-18" data-tests="tests/test_fines.py::test_fine_one_day_late" onclick="location.href='case-10.html'">
+            <td>10</td>
+            <td><a class="status-link" href="case-10.html" aria-label="Open case 10, notified"><span class="State State--open State--small"><span class="State-dot" aria-hidden="true"></span>Notified</span></a></td>
+            <td><code>tests/test_fines.py::test_fine_one_day_late</code></td>
+            <td class="d-none d-md-table-cell"><code>b4e0508e</code></td>
+            <td class="d-none d-md-table-cell">ali</td>
+            <td class="d-none d-md-table-cell"><span class="Label">condition changed</span></td>
+            <td class="text-nowrap d-none d-md-table-cell">18 Dec 11:27</td>
+          </tr>
+          <tr class="case-row" data-opened="2026-12-14" data-tests="tests/test_search.py::test_search_ignores_case" onclick="location.href='case-9.html'">
+            <td>9</td>
+            <td><a class="status-link" href="case-9.html" aria-label="Open case 9, notified"><span class="State State--open State--small"><span class="State-dot" aria-hidden="true"></span>Notified</span></a></td>
+            <td><code>tests/test_search.py::test_search_ignores_case</code></td>
+            <td class="d-none d-md-table-cell"><code>6b751f13</code></td>
+            <td class="d-none d-md-table-cell">ravi</td>
+            <td class="d-none d-md-table-cell"><span class="Label">condition changed</span></td>
+            <td class="text-nowrap d-none d-md-table-cell">14 Dec 14:27</td>
+          </tr>
+          <tr class="case-row" data-opened="2026-12-09" data-tests="tests/test_members.py::test_expired_member_cannot_borrow" onclick="location.href='case-8.html'">
+            <td>8</td>
+            <td><a class="status-link" href="case-8.html" aria-label="Open case 8, fixed"><span class="State State--fixed State--small"><span class="State-dot" aria-hidden="true"></span>Fixed</span></a></td>
+            <td><code>tests/test_members.py::test_expired_member_cannot_borrow</code></td>
+            <td class="d-none d-md-table-cell"><code>3b76bafe</code></td>
+            <td class="d-none d-md-table-cell">mei</td>
+            <td class="d-none d-md-table-cell"><span class="Label">condition changed</span></td>
+            <td class="text-nowrap d-none d-md-table-cell">09 Dec 14:34</td>
+          </tr>
+          <tr class="case-row" data-opened="2026-12-06" data-tests="tests/test_search.py::test_isbn_lookup" onclick="location.href='case-7.html'">
+            <td>7</td>
+            <td><a class="status-link" href="case-7.html" aria-label="Open case 7, env drift"><span class="State State--neutral State--small"><span class="State-dot" aria-hidden="true"></span>Env drift</span></a></td>
+            <td><code>tests/test_search.py::test_isbn_lookup</code></td>
+            <td class="d-none d-md-table-cell"><span aria-hidden="true">&ndash;</span><span class="visually-hidden">none</span></td>
+            <td class="d-none d-md-table-cell"><span class="text-muted text-nowrap">Nobody blamed</span></td>
+            <td class="d-none d-md-table-cell"><span aria-hidden="true">&ndash;</span><span class="visually-hidden">none</span></td>
+            <td class="text-nowrap d-none d-md-table-cell">06 Dec 14:41</td>
+          </tr>
+          <tr class="case-row" data-opened="2026-11-29" data-tests="tests/test_loans.py::test_return_updates_stock" onclick="location.href='case-6.html'">
+            <td>6</td>
+            <td><a class="status-link" href="case-6.html" aria-label="Open case 6, fixed"><span class="State State--fixed State--small"><span class="State-dot" aria-hidden="true"></span>Fixed</span></a></td>
+            <td><code>tests/test_loans.py::test_return_updates_stock</code></td>
+            <td class="d-none d-md-table-cell"><code>731a9cb4</code></td>
+            <td class="d-none d-md-table-cell">ali</td>
+            <td class="d-none d-md-table-cell"><span class="Label">signature mismatch</span></td>
+            <td class="text-nowrap d-none d-md-table-cell">29 Nov 14:48</td>
+          </tr>
+          <tr class="case-row" data-opened="2026-11-21" data-tests="tests/test_fines.py::test_fine_is_rounded tests/test_fines.py::test_fine_one_week_late" onclick="location.href='case-5.html'">
+            <td>5</td>
+            <td><a class="status-link" href="case-5.html" aria-label="Open case 5, fixed"><span class="State State--fixed State--small"><span class="State-dot" aria-hidden="true"></span>Fixed</span></a></td>
+            <td><code>tests/test_fines.py::test_fine_is_rounded</code> +1</td>
+            <td class="d-none d-md-table-cell"><code>a2caa9f4</code></td>
+            <td class="d-none d-md-table-cell">sara</td>
+            <td class="d-none d-md-table-cell"><span class="Label">return value changed</span></td>
+            <td class="text-nowrap d-none d-md-table-cell">21 Nov 14:55</td>
+          </tr>
+          <tr class="case-row" data-opened="2026-11-17" data-tests="tests/test_loans.py::test_due_date_today" onclick="location.href='case-4.html'">
+            <td>4</td>
+            <td><a class="status-link" href="case-4.html" aria-label="Open case 4, flaky"><span class="State State--neutral State--small"><span class="State-dot" aria-hidden="true"></span>Flaky</span></a></td>
+            <td><code>tests/test_loans.py::test_due_date_today</code></td>
+            <td class="d-none d-md-table-cell"><span aria-hidden="true">&ndash;</span><span class="visually-hidden">none</span></td>
+            <td class="d-none d-md-table-cell"><span class="text-muted text-nowrap">Nobody blamed</span></td>
+            <td class="d-none d-md-table-cell"><span aria-hidden="true">&ndash;</span><span class="visually-hidden">none</span></td>
+            <td class="text-nowrap d-none d-md-table-cell">17 Nov 15:02</td>
+          </tr>
+          <tr class="case-row" data-opened="2026-11-10" data-tests="tests/test_search.py::test_search_empty_title" onclick="location.href='case-3.html'">
+            <td>3</td>
+            <td><a class="status-link" href="case-3.html" aria-label="Open case 3, fixed"><span class="State State--fixed State--small"><span class="State-dot" aria-hidden="true"></span>Fixed</span></a></td>
+            <td><code>tests/test_search.py::test_search_empty_title</code></td>
+            <td class="d-none d-md-table-cell"><code>8953cc6b</code></td>
+            <td class="d-none d-md-table-cell">ravi</td>
+            <td class="d-none d-md-table-cell"><span class="Label">none check removed</span></td>
+            <td class="text-nowrap d-none d-md-table-cell">10 Nov 15:09</td>
+          </tr>
+          <tr class="case-row" data-opened="2026-11-03" data-tests="tests/test_members.py::test_member_limit" onclick="location.href='case-2.html'">
+            <td>2</td>
+            <td><a class="status-link" href="case-2.html" aria-label="Open case 2, fixed"><span class="State State--fixed State--small"><span class="State-dot" aria-hidden="true"></span>Fixed</span></a></td>
+            <td><code>tests/test_members.py::test_member_limit</code></td>
+            <td class="d-none d-md-table-cell"><code>9729bf38</code></td>
+            <td class="d-none d-md-table-cell">ali</td>
+            <td class="d-none d-md-table-cell"><span class="Label">off by one</span></td>
+            <td class="text-nowrap d-none d-md-table-cell">03 Nov 15:16</td>
+          </tr>
+          <tr class="case-row" data-opened="2026-10-28" data-tests="tests/test_loans.py::test_loan_period_is_14_days" onclick="location.href='case-1.html'">
+            <td>1</td>
+            <td><a class="status-link" href="case-1.html" aria-label="Open case 1, fixed"><span class="State State--fixed State--small"><span class="State-dot" aria-hidden="true"></span>Fixed</span></a></td>
+            <td><code>tests/test_loans.py::test_loan_period_is_14_days</code></td>
+            <td class="d-none d-md-table-cell"><code>c70dc7e6</code></td>
+            <td class="d-none d-md-table-cell">mei</td>
+            <td class="d-none d-md-table-cell"><span class="Label">wrong calculation</span></td>
+            <td class="text-nowrap d-none d-md-table-cell">28 Oct 15:23</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</form>
+    </main>
+  </div>
+</div>
+<footer class="site-footer">
+  <div class="container">Regression Tracing System · BIC3203 Team H</div>
+</footer>
+</body>
+</html>

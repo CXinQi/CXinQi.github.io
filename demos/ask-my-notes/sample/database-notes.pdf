@@ -1,0 +1,65 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 4 /Kids [4 0 R 6 0 R 8 0 R 10 0 R] >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >>
+endobj
+5 0 obj
+<< /Length 946 >>
+stream
+BT /F1 12 Tf 17 TL 56 780 Td (Database Systems: sample notes) Tj T* (Week 1: Keys and relationships) Tj T* () Tj T* (A relational database stores data in tables. Each row is one record and each) Tj T* (column is one attribute.) Tj T* (A primary key is a column, or a set of columns, that identifies each row uniquely.) Tj T* (It cannot be null and it should not change over time. A student number is a better) Tj T* (primary key than a name, because two students can share a name.) Tj T* (A foreign key is a column that refers to the primary key of another table. It) Tj T* (keeps the data consistent: the database will refuse an enrolment for a student who) Tj T* (does not exist. This rule is called referential integrity.) Tj T* (A many-to-many relationship needs a third table, often called a junction table.) Tj T* (Students and courses are linked by an enrolments table that holds one student id) Tj T* (and one course id per row.) Tj T* ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 1068 >>
+stream
+BT /F1 12 Tf 17 TL 56 780 Td (Week 2: Normalisation) Tj T* () Tj T* (Normalisation organises tables so that each fact is stored once. Storing a fact) Tj T* (twice wastes space and, worse, lets the two copies disagree. These problems are) Tj T* (called update, insertion, and deletion anomalies.) Tj T* (First normal form \(1NF\): every cell holds a single value, and there are no) Tj T* (repeating groups. A cell containing three phone numbers breaks 1NF.) Tj T* (Second normal form \(2NF\): the table is in 1NF and every non-key column depends on) Tj T* (the whole primary key, not just part of it. This only matters when the key has) Tj T* (more than one column.) Tj T* (Third normal form \(3NF\): the table is in 2NF and no non-key column depends on) Tj T* (another non-key column. If a table stores both postcode and city, the city depends) Tj T* (on the postcode, so it belongs in its own table.) Tj T* (Denormalisation means duplicating some data on purpose to make reads faster. It is) Tj T* (a trade-off, because every copy has to be kept up to date.) Tj T* ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 9 0 R >>
+endobj
+9 0 obj
+<< /Length 887 >>
+stream
+BT /F1 12 Tf 17 TL 56 780 Td (Week 3: Transactions) Tj T* () Tj T* (A transaction is a group of operations that succeed or fail together. The classic) Tj T* (example is a bank transfer: the money must leave one account and arrive in the) Tj T* (other, or neither step should happen.) Tj T* (The ACID properties describe what a transaction guarantees. Atomicity: all of it) Tj T* (happens or none of it does. Consistency: the rules of the database still hold) Tj T* (afterwards. Isolation: transactions running at the same time do not see each) Tj T* (other's unfinished work. Durability: once committed, the result survives a crash.) Tj T* (A deadlock happens when two transactions each hold a lock that the other one) Tj T* (needs. Neither can continue, so the database cancels one of them. Taking locks in) Tj T* (the same order every time is a simple way to avoid deadlocks.) Tj T* ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 11 0 R >>
+endobj
+11 0 obj
+<< /Length 874 >>
+stream
+BT /F1 12 Tf 17 TL 56 780 Td (Week 4: Indexes) Tj T* () Tj T* (An index is a separate, sorted structure that lets the database find rows without) Tj T* (reading the whole table. Most databases use a B-tree, which needs only a few steps) Tj T* (even for millions of rows.) Tj T* (Indexes speed up searching, sorting, and joining, but they have a cost. Each) Tj T* (insert, update, or delete must also update every index on the table, and each) Tj T* (index takes disk space.) Tj T* (Good candidates are columns that appear often in WHERE and JOIN conditions and) Tj T* (that have many different values. A column with only two possible values, such as) Tj T* (yes or no, usually gains little.) Tj T* (A composite index covers several columns. Order matters: an index on \(surname,) Tj T* (first name\) helps a search by surname, but not a search by first name alone.) Tj T* ET
+endstream
+endobj
+xref
+0 12
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000134 00000 n 
+0000000204 00000 n 
+0000000330 00000 n 
+0000001327 00000 n 
+0000001453 00000 n 
+0000002573 00000 n 
+0000002699 00000 n 
+0000003637 00000 n 
+0000003765 00000 n 
+trailer
+<< /Size 12 /Root 1 0 R >>
+startxref
+4691
+%%EOF

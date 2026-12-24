@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask my notes (demo)</title>
+<meta name="description" content="Demo of a study app that answers questions from lecture notes and shows the page it used.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="../../assets/icon.svg">
+<link rel="stylesheet" href="../demo-bar.css">
+<style>
+/* Room for the strip above the app, and the list of saved questions. */
+body{grid-template-rows:auto minmax(0,1fr)}
+.demo-bar{grid-column:1/-1}
+main{height:auto;min-height:0}
+.drop{cursor:default}
+.saved{display:flex;gap:8px;overflow-x:auto;padding:12px max(24px,calc(50% - 380px)) 0;border-top:1px solid var(--line)}
+.saved button{flex:none;min-height:40px;padding:0 14px;border:1px solid var(--soft);border-radius:6px;background:var(--bg);color:var(--ink);font-size:15px}
+.saved button:hover{border-color:var(--pen)}
+.saved+form{border-top:0;padding-top:12px}
+#docs button{display:none}
+@media(min-width:761px){.saved{flex-wrap:wrap}}
+@media(max-width:760px){.saved{padding:12px 18px 0}}
+</style>
+</head>
+<body>
+<div class="demo-bar"><a href="../../index.html#ask-my-notes">Back to portfolio</a><p>Demo with eight saved answers from the real app. The full version runs a language model on your own computer.</p></div>
+<aside>
+  <h1>Ask my notes</h1>
+  <div class="drop" id="drop">
+    <b>Lecture notes</b>
+    <span id="hint">Adding files is off in this demo. It uses the sample below.</span>
+    <input type="file" id="file" disabled hidden>
+  </div>
+  <ul id="docs"></ul>
+  <p class="small">These answers came from qwen2.5-coder:1.5b, a small local model, so check the source before you rely on one.</p>
+</aside>
+<main>
+  <div id="chat" aria-live="polite">
+    <section class="empty" id="empty">
+      <h2>What are you revising?</h2>
+      <p>Pick a question. Each answer shows the pages it came from, with the matching words <mark>highlighted</mark>. Sentences the notes do not support are underlined.</p>
+    </section>
+  </div>
+  <div class="saved" id="saved" role="group" aria-label="Saved questions"></div>
+  <form id="ask">
+    <label for="question" class="hide">Your question</label>
+    <input id="question" autocomplete="off" maxlength="500" placeholder="Pick a question above">
+    <button id="send">Ask</button>
+  </form>
+</main>
+<script src="saved.js"></script>
+<script src="demo.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

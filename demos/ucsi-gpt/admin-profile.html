@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>UCSI GPT Portal (student project demo)</title>
+    <link rel="stylesheet" href="tailwind.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+<link rel="icon" href="../../assets/icon.svg">
+<link rel="stylesheet" href="../demo-bar.css">
+<link rel="stylesheet" href="demo.css">
+</head>
+<body class="bg-slate-100 h-screen flex flex-col font-sans">
+<div class="demo-bar"><a href="../../index.html#ucsi-gpt">Back to portfolio</a><p>Student project demo with made-up users, view only. This is not an official UCSI University site.</p><div class="demo-switch" role="group" aria-label="View as"><a href="student-profile.html">Student</a><a href="staff-profile.html">Staff</a><a href="admin-profile.html" aria-current=page>Admin</a></div></div>
+    <div class="portal flex flex-1 min-h-0 overflow-hidden">
+        <div class="w-64 bg-[#C92626] text-white flex flex-col shadow-xl">
+            <div class="p-6 text-center border-b border-[#A82020]">
+                <div class="bg-white rounded-lg p-3 mb-4 inline-block shadow-sm">
+                    <i class="fas fa-graduation-cap text-5xl text-[#C92626] px-3 py-2" aria-hidden="true"></i>
+                </div>
+                <h2 class="text-xl font-bold">UCSI Portal</h2>
+                <p class="text-red-200 text-sm mt-1">Role: Admin</p>
+            </div>
+            <nav class="flex-1 p-4 space-y-2">
+                <a href="admin-profile.html" class="block px-4 py-3 rounded-lg transition bg-[#A82020] text-white">
+                    <i class="fas fa-user w-6"></i> My Profile
+                </a>
+                <a href="admin-ucsigpt.html" class="block px-4 py-3 rounded-lg transition text-red-100 hover:bg-[#A82020]">
+                    <i class="fas fa-robot w-6"></i> UCSIGPT
+                </a>
+                <a href="admin-analytics.html" class="block px-4 py-3 rounded-lg transition text-red-100 hover:bg-[#A82020]">
+                    <i class="fas fa-chart-line w-6"></i> Student Analytics
+                </a>
+                <a href="admin-manage.html" class="block px-4 py-3 rounded-lg transition text-red-100 hover:bg-[#A82020]">
+                    <i class="fas fa-users w-6"></i> Manage Users
+                </a>
+            </nav>
+            
+        </div>
+        <div class="flex-1 overflow-auto p-8">
+            <div class="max-w-5xl mx-auto">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6">My Information</h2>
+                <div class="bg-white rounded-xl shadow-sm border p-6">
+                    <div class="flex items-center gap-4 mb-6 border-b pb-4">
+                        <i class="fas fa-user-circle text-5xl text-[#C92626]"></i>
+                        <div>
+                            <h3 class="text-2xl font-bold text-gray-800">Farah Aziz</h3>
+                            <p class="text-gray-500">Admin</p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div><strong class="text-gray-600">Role:</strong> Admin</div>
+                        <div><strong class="text-gray-600">ID:</strong> A000000001</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+<script src="demo.js"></script>
+</body>
+</html>

@@ -1,0 +1,189 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Case 4 of sample-team/library-app</title>
+  <link href="static/vendor/bootstrap-5.3.3/bootstrap.min.css" rel="stylesheet">
+  <link href="static/style.css" rel="stylesheet">
+  <script src="static/app.js" defer></script>
+<link rel="icon" href="../../assets/icon.svg">
+<link rel="stylesheet" href="../demo-bar.css">
+<style>code{overflow-wrap:anywhere}</style>
+<script src="demo.js" defer></script>
+</head>
+<body class="d-flex flex-column min-vh-100 has-user ">
+<div class="demo-bar"><a href="../../index.html#regression-tracing">Back to portfolio</a><p>The real pages with made-up cases, view only. Buttons that change something are switched off.</p></div>
+<a class="skip-link visually-hidden-focusable" href="#content">Skip to main content</a>
+<header class="site-header">
+  <div class="container site-header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.4" fill="currentColor"/><circle cx="6" cy="19" r="2.4" fill="currentColor"/><circle cx="18" cy="9" r="2.4" fill="currentColor"/><path d="M6 7.4v9.2M18 11.4c0 4.2-6.5 3.2-12 6.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </span>
+      <span>Regression Tracing</span>
+    </a>
+    <div class="user-menu">
+      <a href="profile.html" title="Your profile"><span class="avatar" aria-hidden="true">A</span><span>ali</span></a>
+      
+    </div>
+  </div>
+</header>
+<div class="subhead">
+  <div class="container">
+    <div class="repo-title">
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2.5C3 1.7 3.7 1 4.5 1H13v11H4.5c-.8 0-1.5.7-1.5 1.5v-11z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M4.5 12H13v2.5H4.5c-.8 0-1.5-.7-1.5-1.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+      <span class="owner">sample-team</span><span class="sep">/</span><strong>library-app</strong>
+      <span class="Label">branch main</span>
+    </div>
+    <nav class="tabs" aria-label="Main">
+      <ul class="nav">
+        <li class="nav-item"><a class="nav-link active" href="index.html" aria-current="page">Cases</a></li>
+        <li class="nav-item"><a class="nav-link" href="dashboard.html">Dashboard</a></li>
+        <li class="nav-item"><a class="nav-link" href="report.html">Report regression</a></li>
+        <li class="nav-item"><a class="nav-link" href="repository.html">Repository</a></li>
+        <li class="nav-item"><a class="nav-link" href="team.html">Team settings</a></li>
+      </ul>
+    </nav>
+  </div>
+</div>
+<div class="container flex-grow-1">
+  <div class="row">
+    <aside class="col-lg-3 col-xl-2 pt-3 pt-lg-4 repo-rail" aria-label="Your repositories">
+      <details class="repo-menu" open>
+        <summary class="d-lg-none">
+          <span class="d-block small text-muted">Repository</span>
+          <strong class="d-block text-break">sample-team/library-app</strong>
+        </summary>
+        <h2 class="rail-title d-none d-lg-block">Repositories</h2>
+        <div class="list-group">
+          <form method="post" action="#">
+            <input type="hidden" name="team_id" value="1">
+            <input type="hidden" name="page" value="/cases/4">
+            <button class="list-group-item list-group-item-action text-start active"
+                    aria-current="true" title="sample-team/library-app, branch main">
+              <span class="d-block text-break">sample-team/library-app</span>
+              <small class="d-block text-break">branch main</small>
+            </button>
+          </form>
+        </div>
+        <a class="btn btn-sm btn-outline-secondary mt-2 w-100" href="repository.html">+ Connect repository</a>
+      </details>
+    </aside>
+    <main id="content" tabindex="-1" class="col-lg-9 col-xl-10">
+<div class="page-header d-block pb-3">
+  <h1 class="issue-title">Case 4<span class="issue-number">sample-team/library-app</span></h1>
+  <div class="issue-meta d-flex flex-wrap align-items-center gap-2">
+    <span class="State State--neutral"><span class="State-dot" aria-hidden="true"></span>Flaky</span>
+    <span>
+      No guilty commit found for
+      <code>tests/test_loans.py::test_due_date_today</code>.
+    </span>
+  </div>
+</div>
+<div class="row g-4">
+  <div class="col-lg-9">
+    <section class="Box mb-4" aria-labelledby="explanation-title">
+      <div class="Box-header"><h2 id="explanation-title">Explanation</h2></div>
+      <div class="Box-body">
+        <p class="explanation-text">No AI explanation for this case. Showing the facts only.</p>
+      </div>
+    </section>
+    <h2 class="section-title">Steps of the search</h2>
+    <ol class="timeline Box case-steps">
+      <li class="timeline-item">
+        <span class="timeline-badge" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <div class="timeline-body">
+          <div class="d-flex flex-wrap justify-content-between gap-2">
+            <strong>Detect</strong>
+            <small class="text-muted">
+              17 Nov 15:02:02
+               &middot; 2.0 s
+            </small>
+          </div>
+          <div class=""><span class="visually-hidden">OK: </span>1 test that passed before now fails.</div>
+          <ul class="small text-muted mb-0 mt-1"><li>tests/test_loans.py::test_due_date_today: assert date(2026, 11, 17) == date(2026, 11, 18)</li></ul>
+          <details class="small mt-1"><summary class="text-muted">Raw data</summary><pre class="mb-0 raw-step">{
+  &#34;failures&#34;: {
+    &#34;tests/test_loans.py::test_due_date_today&#34;: {
+      &#34;message&#34;: &#34;assert date(2026, 11, 17) == date(2026, 11, 18)&#34;
+    }
+  }
+}</pre></details>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-badge" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <div class="timeline-body">
+          <div class="d-flex flex-wrap justify-content-between gap-2">
+            <strong>Triage</strong>
+            <small class="text-muted">
+              17 Nov 15:02:17
+               &middot; 15.0 s
+            </small>
+          </div>
+          <div class=""><span class="visually-hidden">OK: </span>Flaky: it passed and failed on the same commit when re-run, so nobody is blamed.</div>
+          <details class="small mt-1"><summary class="text-muted">Raw data</summary><pre class="mb-0 raw-step">{
+  &#34;result&#34;: &#34;FLAKY&#34;,
+  &#34;tests&#34;: {
+    &#34;tests/test_loans.py::test_due_date_today&#34;: &#34;REAL&#34;
+  }
+}</pre></details>
+        </div>
+      </li>
+    </ol>
+  </div>
+  <aside class="col-lg-3" aria-label="Case details">
+  <div class="case-side">
+    <div class="side-section">
+      <h2 class="side-heading">Author</h2>
+      <span class="text-muted">Nobody blamed</span>
+    </div>
+    <div class="side-section">
+      <h2 class="side-heading">Bug type</h2>
+      <span class="text-muted">not set</span>
+      <details class="side-edit">
+        <summary>Correct the bug type</summary>
+        <form method="post" action="#" class="mt-2">
+          <label class="visually-hidden" for="bug_type">Bug type</label>
+          <select class="form-select mb-2" id="bug_type" name="bug_type"><option >condition_changed</option><option >none_check_removed</option><option >off_by_one</option><option >wrong_calculation</option><option >signature_mismatch</option><option >return_value_changed</option><option >error_handling_changed</option><option >dependency_config</option><option >other</option></select>
+          <button class="btn btn-sm btn-outline-secondary" data-busy="Saving&hellip;">Save bug type</button>
+        </form>
+      </details>
+    </div>
+    <div class="side-section">
+      <h2 class="side-heading">Evidence level</h2>
+      <span class="text-muted">none</span>
+    </div>
+    <div class="side-section">
+      <h2 class="side-heading">Failing test</h2>
+      <code class="d-block mb-1 text-break">tests/test_loans.py::test_due_date_today</code>
+    </div>
+    <div class="side-section">
+      <h2 class="side-heading">Good / bad commit</h2>
+      <code>4e7040f4</code> / <code>aeeb54f4</code>
+    </div>
+    <div class="side-section">
+      <h2 class="side-heading">Guilty commit</h2>
+      <span class="text-muted">not found</span>
+    </div>
+    <div class="side-section">
+      <h2 class="side-heading">Opened</h2>
+      17 Nov 2026 15:02
+    </div>
+  </div>
+  </aside>
+</div>
+    </main>
+  </div>
+</div>
+<footer class="site-footer">
+  <div class="container">Regression Tracing System · BIC3203 Team H</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EventHub (demo)</title>
+<meta name="description" content="Demo of EventHub, an event management system. Try it as an attendee or an organizer.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="../../assets/icon.svg">
+<link rel="stylesheet" href="../demo-bar.css">
+<style>
+/* Small screens: let wide tables scroll sideways instead of stretching the page. */
+@media(max-width:760px){table.data{display:block;overflow-x:auto}.hero{padding:40px 20px}.hero h1{font-size:1.9rem}}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+main:focus{outline:none}
+</style>
+</head>
+<body>
+<div class="demo-bar"><a href="../../index.html#eventhub">Back to portfolio</a><p>Demo with sample events, saved in this browser only.</p><div class="demo-switch" role="group" aria-label="Use the demo as"><button type="button" data-role="attendee">Attendee</button><button type="button" data-role="organizer">Organizer</button></div><button type="button" id="reset">Reset demo</button></div>
+<header class="navbar"><div class="nav-inner"><a href="#/" class="logo">Event<span>Hub</span></a><nav class="nav-links" id="links" aria-label="Main"></nav></div></header>
+<main class="container" id="main" tabindex="-1"></main>
+<footer class="site-footer"><p>&copy; 2026 EventHub - Centralized Event Management System</p></footer>
+<noscript><p class="container">This demo needs JavaScript.</p></noscript>
+<script src="demo.js"></script>
+</body>
+</html>

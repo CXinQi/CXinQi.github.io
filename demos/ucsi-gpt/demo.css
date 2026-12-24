@@ -1,0 +1,12 @@
+/* The original is made for a computer screen. On a phone the menu moves above the page. */
+@media(max-width:760px){
+  body{height:auto!important}
+  .portal{flex-direction:column;overflow:visible!important}
+  .portal>div:first-child{width:100%!important}
+  .portal>div:first-child>div:first-child{padding:14px!important}
+  .portal nav{display:flex;flex-wrap:wrap;gap:6px;padding:10px!important}
+  .portal nav a{margin:0!important;padding:8px 12px!important}
+  .portal>div:last-child{padding:18px!important}
+  .portal table{display:block;overflow-x:auto}
+}
+input:disabled,select:disabled{background:#f9fafb;color:#6b7280}
