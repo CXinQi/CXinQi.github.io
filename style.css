@@ -35,8 +35,12 @@ h1{--tilt:-4deg;grid-area:1/1/2/3;z-index:2;justify-self:start;align-self:start;
 h1 b{font-weight:700}
 h1 .doodle{width:.98em;height:.98em;flex:none;stroke-width:3.4}
 .photo{grid-area:1/2/3/3;position:relative;align-self:end;color:var(--ink)}
-.photo img{width:100%;mix-blend-mode:multiply}
-.photo .label{--tilt:3deg;position:absolute;left:-13%;bottom:26px;white-space:nowrap;font:500 clamp(16px,1.6vw,23px)/1.35 var(--type);padding:12px 18px 14px}
+/* a panel behind the photo, lower than the hair. Its sides are drawn on top, so the shirt ends at the line */
+.photo::before,.photo::after{content:"";position:absolute;inset:13% 0 0;border:var(--line);border-bottom:0;border-radius:4px 14px 0 0/12px 4px 0 0}
+.photo::before{background:#dfc49f}
+.photo::after{border-top-color:transparent;pointer-events:none}
+.photo img{position:relative;width:100%}
+.photo .label{--tilt:3deg;position:absolute;z-index:1;left:-13%;bottom:26px;white-space:nowrap;font:500 clamp(16px,1.6vw,23px)/1.35 var(--type);padding:12px 18px 14px}
 .photo strong{font-weight:500}
 .photo strong span{display:block}
 .arrow{position:absolute;right:calc(100% + 4px);top:41%;width:clamp(90px,10vw,142px)}
@@ -113,13 +117,14 @@ dialog .bar button:hover{background:var(--ink);color:var(--paper)}
 .contact .mail:hover{background:var(--ink);color:var(--paper);text-decoration:none}
 .contact .big{position:absolute;right:2%;top:50%;width:clamp(150px,19vw,240px);height:auto;aspect-ratio:1;translate:0 -50%;rotate:12deg;stroke-width:2.2}
 
-@media(max-width:1240px){.arrow{display:none}}
+@media(max-width:1240px){.arrow{display:none}.photo .label{bottom:5px;font-size:15px;padding:10px 15px 11px}}
 @media(max-width:860px){
   .hero .wide{display:flex;flex-direction:column;align-items:flex-start;padding-top:28px}
   h1{font-size:min(9.7vw,72px);margin:14px 0 0 -4px}
   .photo{width:min(72vw,360px);align-self:flex-end;order:0;margin-top:-22px}
-  .photo .label{left:-22%}
-  .copy{padding-top:34px;border-top:var(--line);width:100vw;max-width:none;margin-left:calc(50% - 50vw);padding-inline:clamp(18px,4vw,56px)}
+  .photo{z-index:1}
+  .photo .label{left:-22%;bottom:-30px;font-size:15px;padding:10px 15px 11px}
+  .copy{padding-top:58px;border-top:var(--line);width:100vw;max-width:none;margin-left:calc(50% - 50vw);padding-inline:clamp(18px,4vw,56px)}
   .copy p{max-width:33em}
   .about .wide,.skills .wide{grid-template-columns:minmax(0,1fr)}
   .contact .big{display:none}
